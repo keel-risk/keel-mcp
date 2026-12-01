@@ -117,11 +117,11 @@ async function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 describe('keel-mcp server', () => {
-  it('lists the ten read-only tools, one resource pair and the prompt', async () => {
+  it('lists the eleven read-only tools, one resource pair and the prompt', async () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
       'audit_blend_pool', 'check_collateral_size', 'compare_assets', 'estimate_trade_depth', 'find_asset', 'get_asset_risk',
-      'get_methodology', 'get_risk_history', 'keel_status', 'list_assets',
+      'get_exposures', 'get_methodology', 'get_risk_history', 'keel_status', 'list_assets',
     ]);
     expect(tools.every((t) => t.annotations?.readOnlyHint === true)).toBe(true);
     const { resources } = await client.listResources();

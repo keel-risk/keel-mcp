@@ -8,6 +8,7 @@ import { registerAssetRisk } from './tools/asset-risk.js';
 import { registerBlendAudit, type BlendAuditRunner } from './tools/blend-audit.js';
 import { registerCollateral } from './tools/collateral.js';
 import { registerCompare } from './tools/compare.js';
+import { registerExposures } from './tools/exposures.js';
 import { registerFindAsset } from './tools/find-asset.js';
 import { registerHistory } from './tools/history.js';
 import { registerListAssets } from './tools/list-assets.js';
@@ -20,7 +21,7 @@ export const SERVER_VERSION = '0.2.0';
 
 const INSTRUCTIONS = `Keel measures the executable liquidity behind Stellar asset prices: how much volume the SDEX order book and AMM pools can absorb at +/-2%, 5% and 10%, and the largest collateral position that liquidity can safely support.
 
-Use it to judge an asset as lending collateral (check_collateral_size), to audit a Blend lending pool's caps against Stellar liquidity (audit_blend_pool), to size a trade (estimate_trade_depth), to screen assets (list_assets, compare_assets), and to look back at a ledger (get_asset_risk with ledger, get_risk_history).
+Use it to judge an asset as lending collateral (check_collateral_size), to see what Blend v2 pools hold of each asset beside Keel's capacity (get_exposures), to audit a Blend lending pool's caps against Stellar liquidity (audit_blend_pool), to size a trade (estimate_trade_depth), to screen assets (list_assets, compare_assets), and to look back at a ledger (get_asset_risk with ledger, get_risk_history).
 
 Rules for answers built on these tools:
 - An asset is CODE:ISSUER, never a bare ticker. Resolve codes with find_asset and ask when several issuers match.
@@ -54,6 +55,7 @@ export function createKeelMcpServer(options: KeelMcpOptions = {}) {
   registerHistory(server, api);
   registerCompare(server, api);
   registerMethodology(server, api);
+  registerExposures(server, api);
   registerBlendAudit(
     server,
     options.blendAudit ??

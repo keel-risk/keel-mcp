@@ -1,0 +1,708 @@
+{
+  "items": [
+    {
+      "coverage": "MONITORED",
+      "contractAddress": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+      "asset": {
+        "code": "AQUA",
+        "type": "credit_alphanum4",
+        "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+      },
+      "ledgerSeq": 65761896,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "1506686.9895823",
+      "exposureUsdc": "310.330917887428825564740435",
+      "poolLedgerSeqMin": 65761903,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "1506686.9895823",
+          "exposureUsdc": "310.330917887428825564740435"
+        }
+      ],
+      "verdict": "WITHIN",
+      "capacityIsZero": false,
+      "midPrice": "0.00020596906990845",
+      "maxSafeCollateral": "3594.4034590750911986208707025",
+      "maxSafeCollateralLiquidation": "7790.857936155771348222148027774651749323416293085866",
+      "maxSafeCollateralManipulation": "3594.4034590750911986208707025",
+      "sellDepthAtLiquidationDelta": "15581.715872311542696444296055549303498646832586171732",
+      "manipulationState": "REACHABLE",
+      "bindingTerm": "MANIPULATION",
+      "ratioA": "0.086338",
+      "ratioLiq": "0.019917",
+      "ratioMan": "0.021585",
+      "caveats": [
+        {
+          "code": "CHOSEN_NOT_CALIBRATED",
+          "text": "The thresholds behind this capacity are chosen, not calibrated against a set of incidents."
+        },
+        {
+          "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
+          "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [],
+      "keelLedgerSeq": 65761896,
+      "ledgerGap": 10
+    },
+    {
+      "coverage": "MONITORED",
+      "contractAddress": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+      "asset": {
+        "code": "EURC",
+        "type": "credit_alphanum4",
+        "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+      },
+      "ledgerSeq": 65761897,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "74554.6292781",
+      "exposureUsdc": "80811.082728671918481579346815",
+      "poolLedgerSeqMin": 65761901,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "73776.6196016",
+          "exposureUsdc": "79967.78426497991253222721384"
+        },
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "778.0096765",
+          "exposureUsdc": "843.298463692005949352132975"
+        }
+      ],
+      "verdict": "EXCEEDS",
+      "capacityIsZero": false,
+      "midPrice": "1.08391770586417115",
+      "maxSafeCollateral": "61918.300704063481058908561505",
+      "maxSafeCollateralLiquidation": "103116.388516076956355826801871489029253156660226911662",
+      "maxSafeCollateralManipulation": "61918.300704063481058908561505",
+      "sellDepthAtLiquidationDelta": "206232.777032153912711653603742978058506313320453823324",
+      "manipulationState": "REACHABLE",
+      "bindingTerm": "MANIPULATION",
+      "ratioA": "1.305125",
+      "ratioLiq": "0.391845",
+      "ratioMan": "0.326282",
+      "caveats": [
+        {
+          "code": "CHOSEN_NOT_CALIBRATED",
+          "text": "The thresholds behind this capacity are chosen, not calibrated against a set of incidents."
+        },
+        {
+          "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
+          "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [],
+      "keelLedgerSeq": 65761897,
+      "ledgerGap": 9
+    },
+    {
+      "coverage": "MONITORED",
+      "contractAddress": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+      "asset": {
+        "code": "PYUSD",
+        "type": "credit_alphanum12",
+        "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+      },
+      "ledgerSeq": 65761898,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "1293.6339688",
+      "exposureUsdc": "1293.63936043287656399440764",
+      "poolLedgerSeqMin": 65761904,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+          "poolLedgerSeq": 65761904,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "1293.6339688",
+          "exposureUsdc": "1293.63936043287656399440764"
+        }
+      ],
+      "verdict": "WITHIN",
+      "capacityIsZero": false,
+      "midPrice": "1.00000416781949655",
+      "maxSafeCollateral": "8292.9838068399244704083888375",
+      "maxSafeCollateralLiquidation": "58491.6704642549319485972828489818103518950182249314",
+      "maxSafeCollateralManipulation": "8292.9838068399244704083888375",
+      "sellDepthAtLiquidationDelta": "116983.3409285098638971945656979636207037900364498628",
+      "manipulationState": "REACHABLE",
+      "bindingTerm": "MANIPULATION",
+      "ratioA": "0.155993",
+      "ratioLiq": "0.011059",
+      "ratioMan": "0.038999",
+      "caveats": [
+        {
+          "code": "CHOSEN_NOT_CALIBRATED",
+          "text": "The thresholds behind this capacity are chosen, not calibrated against a set of incidents."
+        },
+        {
+          "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
+          "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [],
+      "keelLedgerSeq": 65761898,
+      "ledgerGap": 8
+    },
+    {
+      "coverage": "QUOTE_ASSET",
+      "contractAddress": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "asset": {
+        "code": "USDC",
+        "type": "credit_alphanum4",
+        "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+      },
+      "ledgerSeq": 65761906,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "39458129.1652826",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761900,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY",
+          "poolLedgerSeq": 65761900,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "39410977.7944994",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+          "poolLedgerSeq": 65761904,
+          "suppliedUnits": "12.3550617",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "41664.0862084",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "5474.9295131",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "MONITORED",
+      "contractAddress": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+      "asset": {
+        "code": "USTRY",
+        "type": "credit_alphanum12",
+        "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+      },
+      "ledgerSeq": 65761898,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "691.0981502",
+      "exposureUsdc": "753.0312564792481",
+      "poolLedgerSeqMin": 65761900,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY",
+          "poolLedgerSeq": 65761900,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "35.2388289",
+          "exposureUsdc": "38.39677417128795"
+        },
+        {
+          "poolAddress": "CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "36.6800302",
+          "exposureUsdc": "39.9671294463881"
+        },
+        {
+          "poolAddress": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "619.1792911",
+          "exposureUsdc": "674.66735286157205"
+        }
+      ],
+      "verdict": "EXCEEDS",
+      "capacityIsZero": false,
+      "midPrice": "1.0896155",
+      "maxSafeCollateral": "19.9999999852834",
+      "maxSafeCollateralLiquidation": "36.6106355920865730116466766734141437593247291058025",
+      "maxSafeCollateralManipulation": "19.9999999852834",
+      "sellDepthAtLiquidationDelta": "73.221271184173146023293353346828287518649458211605",
+      "manipulationState": "REACHABLE",
+      "bindingTerm": "MANIPULATION",
+      "ratioA": "37.651563",
+      "ratioLiq": "10.284324",
+      "ratioMan": "9.412891",
+      "caveats": [
+        {
+          "code": "CHOSEN_NOT_CALIBRATED",
+          "text": "The thresholds behind this capacity are chosen, not calibrated against a set of incidents."
+        },
+        {
+          "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
+          "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [],
+      "keelLedgerSeq": 65761898,
+      "ledgerGap": 8
+    },
+    {
+      "coverage": "MONITORED",
+      "contractAddress": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "asset": {
+        "code": "XLM",
+        "type": "native",
+        "issuer": null
+      },
+      "ledgerSeq": 65761898,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "699436171.2305619",
+      "exposureUsdc": "88252807.058155108694117934638145",
+      "poolLedgerSeqMin": 65761900,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY",
+          "poolLedgerSeq": 65761900,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "231.3144997",
+          "exposureUsdc": "29.186585926578371176108135"
+        },
+        {
+          "poolAddress": "CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "698767680.8537476",
+          "exposureUsdc": "88168458.90077938962819810437758"
+        },
+        {
+          "poolAddress": "CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": "0"
+        },
+        {
+          "poolAddress": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "2725.0241235",
+          "exposureUsdc": "343.835560830308214648559425"
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "657398.4818406",
+          "exposureUsdc": "82948.61456211101006267550573"
+        },
+        {
+          "poolAddress": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "8135.5563505",
+          "exposureUsdc": "1026.520666851169271330087275"
+        }
+      ],
+      "verdict": "EXCEEDS",
+      "capacityIsZero": false,
+      "midPrice": "0.12617707045788955",
+      "maxSafeCollateral": "90146.43110778659981664777225884351815059924206174948",
+      "maxSafeCollateralLiquidation": "90146.43110778659981664777225884351815059924206174948",
+      "maxSafeCollateralManipulation": null,
+      "sellDepthAtLiquidationDelta": "180292.86221557319963329554451768703630119848412349896",
+      "manipulationState": "UNREACHABLE",
+      "bindingTerm": "LIQUIDATION",
+      "ratioA": "978.993910",
+      "ratioLiq": "489.496955",
+      "ratioMan": null,
+      "caveats": [
+        {
+          "code": "CHOSEN_NOT_CALIBRATED",
+          "text": "The thresholds behind this capacity are chosen, not calibrated against a set of incidents."
+        },
+        {
+          "code": "LIQUIDATION_TERM_ONLY",
+          "text": "The manipulation term is unreachable, so this verdict comes from the liquidation term only."
+        },
+        {
+          "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
+          "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [],
+      "keelLedgerSeq": 65761898,
+      "ledgerGap": 8
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+      "asset": null,
+      "ledgerSeq": 65761906,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "140373.9877004",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761900,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY",
+          "poolLedgerSeq": 65761900,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "610.8424579",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "30964.7830083",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "108798.3622342",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "asset": null,
+      "ledgerSeq": 65761904,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "0.0001",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761904,
+      "poolLedgerSeqMax": 65761904,
+      "pools": [
+        {
+          "poolAddress": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+          "poolLedgerSeq": 65761904,
+          "suppliedUnits": "0.0001",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+      "asset": null,
+      "ledgerSeq": 65761906,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "669.9655728",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761903,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "669.9655728",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC",
+      "asset": null,
+      "ledgerSeq": 65761903,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "42.4939176",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761903,
+      "poolLedgerSeqMax": 65761903,
+      "pools": [
+        {
+          "poolAddress": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "42.4939176",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+      "asset": null,
+      "ledgerSeq": 65761904,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "0.00196668",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761904,
+      "poolLedgerSeqMax": 65761904,
+      "pools": [
+        {
+          "poolAddress": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+          "poolLedgerSeq": 65761904,
+          "suppliedUnits": "0.00196668",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC",
+      "asset": null,
+      "ledgerSeq": 65761902,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "0",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761902,
+      "poolLedgerSeqMax": 65761902,
+      "pools": [
+        {
+          "poolAddress": "CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U",
+      "asset": null,
+      "ledgerSeq": 65761903,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "25.4108125",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761903,
+      "poolLedgerSeqMax": 65761903,
+      "pools": [
+        {
+          "poolAddress": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "25.4108125",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ",
+      "asset": null,
+      "ledgerSeq": 65761901,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "190000.0229548",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761901,
+      "poolLedgerSeqMax": 65761901,
+      "pools": [
+        {
+          "poolAddress": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+          "poolLedgerSeq": 65761901,
+          "suppliedUnits": "190000.0229548",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CCXU7Z4FUOG4PV7GMXI5IF4YIN52I3XKDIJCKFYWBELBPJTUG7OSU2Y7",
+      "asset": null,
+      "ledgerSeq": 65761907,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "10",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761907,
+      "poolLedgerSeqMax": 65761907,
+      "pools": [
+        {
+          "poolAddress": "CDZVHCO7LDUJZSME3PJPJXAKT7F6W5IXSOXTJ2QEK3Y2X2CDUREBUMUY",
+          "poolLedgerSeq": 65761907,
+          "suppliedUnits": "10",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+      "asset": null,
+      "ledgerSeq": 65761906,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "3157.3338445",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761900,
+      "poolLedgerSeqMax": 65761906,
+      "pools": [
+        {
+          "poolAddress": "CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY",
+          "poolLedgerSeq": 65761900,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI",
+          "poolLedgerSeq": 65761902,
+          "suppliedUnits": "0",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+          "poolLedgerSeq": 65761906,
+          "suppliedUnits": "3157.3338445",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP",
+      "asset": null,
+      "ledgerSeq": 65761903,
+      "methodologyVersion": "1.0.8-draft",
+      "suppliedUnits": "719.4871016",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65761903,
+      "poolLedgerSeqMax": 65761903,
+      "pools": [
+        {
+          "poolAddress": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+          "poolLedgerSeq": 65761903,
+          "suppliedUnits": "719.4871016",
+          "exposureUsdc": null
+        }
+      ]
+    }
+  ],
+  "coverageCounts": {
+    "monitored": 5,
+    "quoteAsset": 1,
+    "notMonitored": 11
+  },
+  "ratioDisplay": {
+    "decimalPlaces": 6,
+    "rounding": "CEILING"
+  },
+  "suppliedBasis": "UPPER_BOUND",
+  "methodologyVersion": "1.0.8-draft"
+}
+

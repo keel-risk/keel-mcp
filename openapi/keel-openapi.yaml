@@ -255,7 +255,108 @@ info:
   # THE FIELD FILLS FROM THE NEXT SCAN. Rows stored before migration 0011 have no
   # reasons and send null, which is the same null a row with nothing to explain
   # sends; the figures beside it say which.
-  version: 1.9.0
+  #
+  # 1.10.0, 24 November 2026. ONE NEW ENDPOINT, WHICH IS WHY IT IS A MINOR AND NOT A
+  # PATCH. GET /exposures answers the question DEC-025 asks: for each asset that is a
+  # reserve in a Blend v2 pool, what is supplied, what is it worth, and how does it
+  # compare with the capacity Keel measured for the same asset. Nothing that validated
+  # against 1.9.0 stops validating: no existing path, schema, field or enum moved.
+  #
+  # THIS IS A CONTRACT AND NOT AN IMPLEMENTATION. No handler exists, and none is
+  # written until the expected values of the exposure comparison have been verified
+  # by Al and moved into the golden fixture (CLAUDE.md, the ordering rule of DEC-008).
+  # Every example below is SYNTHETIC. The figures are those of the unverified draft
+  # in testdata/fixtures-draft/ and are not on chain readings; the asset codes
+  # TSTA to TSTG and their issuers are invented for that reason. The mock generated
+  # from them is a shape to build a screen against, not data to display.
+  #
+  # WHAT THE CONTRACT ENCODES, and which record states each point:
+  #
+  #  1. The asset row is a oneOf discriminated by `coverage` (DEC-028). MONITORED,
+  #     QUOTE_ASSET and NOT_MONITORED are three schemas, each closed with
+  #     unevaluatedProperties: false, so a NOT_MONITORED row that carries a verdict and
+  #     a MONITORED row that lacks one are both invalid. That is the sentence in
+  #     DEC-028 section 2, "stronger than a sentence in a document".
+  #  2. `verdict` has five values (DEC-025 section 3.1): NO_EXPOSURE, UNKNOWN, EXCEEDS,
+  #     WITHIN and EXPOSURE_UNPRICED. The methodology writes them with spaces and
+  #     the contract writes them with underscores, as `Flag` does.
+  #  3. `exposureUsdc` is required and nullable on every row (DEC-027 D3, DEC-028):
+  #     null means there is no price, and it is never 0.
+  #  4. Each pool row carries its own `poolLedgerSeq`. The asset row carries the
+  #     minimum and the maximum, and `ledgerGap` is the largest distance of any
+  #     pool from the Keel ledger (DEC-025 section 3.2, item 1).
+  #  5. The three ratios are shown to 6 places, rounded up from the exact quotient
+  #     (DEC-025 section 3.2, items 2 and 3), and the response says so in `ratioDisplay`.
+  #
+  # THREE POINTS THE RECORDS LEAVE OPEN AND THIS DRAFT HAD TO CLOSE FOR THE SHAPE TO
+  # EXIST. Al accepted all of them on 24 November 2026, together with the sort key,
+  # the path name /exposures and the methodology version 1.3.0-draft in the examples
+  # (that last one is reversed in 1.12.1, below). They stay in the contract rather than in a DEC, and they are Al's to change
+  # before this is frozen:
+  #
+  #  a. EXCEEDS (C_max = 0). DEC-025 section 6 says the contract must settle whether
+  #     it is a sixth verdict value. Here it is not: the verdict is EXCEEDS and the
+  #     required boolean `capacityIsZero` is true, so a consumer that reads only the
+  #     verdict still reads EXCEEDS, and the "(C_max = 0)" display is one branch on
+  #     one field instead of a string compare.
+  #  b. `ledgerSeq` on a row. DEC-028 point 4 requires it on every row and no record
+  #     says which ledger it is on a row with no Keel reading. Here it is
+  #     `keelLedgerSeq` on a MONITORED row and `poolLedgerSeqMax` on the others.
+  #  c. `manipulationState` and `caveats` are fields the records require to be SHOWN
+  #     (12 sections 4 and 6) and name no field for. They carry the "can be moved
+  #     for free" display and the three caveats as codes with their texts.
+  #
+  # THE FRONTEND BUILDER HAS TO BE TOLD, in the same message as the section 6
+  # questions of DEC-003: a NOT_MONITORED or QUOTE_ASSET row is not an error, not an
+  # empty state and not a zero (DEC-028 section 4). A consumer that filters or counts
+  # by verdict sees MONITORED rows only. `ratioLiq` and `ratioMan` are not on the scale
+  # of `ratioA` and must not be drawn on one axis (12 section 4). No ratio and no verdict
+  # may be derived from another field: `verdict` is final and `ratioA` is a display.
+  #
+  # 1.10.1, 24 November 2026. ONE EXAMPLE ADDED AND NO SCHEMA CHANGE, which is why it
+  # is a patch. `AssetListMixed` gains a fourth row with `bandConfidence: partial`,
+  # taken field by field from `AssetBrokenBook`, and `limit` in that example moves
+  # from 3 to 4. Nothing validated against 1.10.0 stops validating, and no generated
+  # type moves. It answers question 5 of DEC-003 section 6.
+  #
+  # 1.11.0, 28 November 2026. ONE REQUIRED FIELD ADDED TO THE MONITORED ROW, which is
+  # why it is a minor. `caveatsNotShown` (schema `ExposureCaveatNotShown`) carries the
+  # reason a caveat is absent where DEC-025 section 3.4 item 2 removes it: caveat
+  # `LIQUIDATION_TERM_ONLY` is not shown when there is no `C_max`, because there is no
+  # liquidation term and no reachability figure for it to describe. Empty on every
+  # other MONITORED row. No field renamed, no enum gained a member, and no existing
+  # value moved. `ExposureMixed` gains the field on its six MONITORED rows. DEC-003
+  # section 13 records it; accepted by Al on 28 November 2026.
+  # 1.12.0, 28 November 2026. THE IDENTITY OF A RESERVE THAT IS NOT A KEEL ASSET, which is
+  # why `NOT_MONITORED` rows change shape. Every row gains a required `contractAddress`, the
+  # key the Blend pool itself uses. `asset` leaves the common members: it stays required and
+  # non-null on `MONITORED` and `QUOTE_ASSET` rows, and is required and NULL on
+  # `NOT_MONITORED` rows, because Keel stores a reserve as a contract address and holds no
+  # code and issuer for an asset it does not monitor, and a token that is not a classic
+  # asset has none to hold. A MINOR, and the reason is stated rather than assumed: `/exposures`
+  # has never been served and no consumer reads it, so no existing client meets the null.
+  # If that is not the owner's reading of DEC-003 section 11.2, the bump is the owner's to
+  # change. DEC-003 section 14 records it; chosen by Al on 28 November 2026 in discussion.
+  #
+  # 1.12.1, 29 November 2026. EXAMPLE VALUES ONLY, which is why it is a patch. The ten
+  # `methodologyVersion` values in `ExposureMixed` move from `1.3.0-draft` to `1.0.8-draft`.
+  # DEC-014 section 10 keeps two clocks: the document version (`1.3.0-draft`) is read by
+  # the files in docs/methodology/, and every API output carries the ENGINE version, which
+  # is `domain.MethodologyVersion`, `1.0.8-draft`. The handler sends `1.0.8-draft` (evidence
+  # of 29 November 2026), and every other example in this file already did. This REVERSES
+  # the acceptance of 24 November recorded above, by Al on 29 November 2026. No schema, no
+  # field and no generated type moves. DEC-003 section 15 records it.
+  #
+  # 1.13.0, 30 November 2026, accepted by Al the same day. `ExposureRowMonitored`
+  # gains the required, nullable `sellDepthAtLiquidationDelta`, which is
+  # `D_sell(delta_liquidation)`: the depth already inside the liquidation term and already
+  # the denominator of `ratioLiq`, now sent instead of left for the reader to recover.
+  # SOW 2 Deliverable 1 asks for exposure "next to Keel's depth and maximum safe
+  # collateral", and until this the row carried no depth. A minor, because a schema gains
+  # a member; not breaking, because nothing is renamed and no enum gains a member.
+  # `ExposureMixed` gains the field on its six MONITORED rows, each value the row's own
+  # liquidation term divided by `h` (0.5). DEC-003 section 16 records it.
+  version: 1.13.0
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
 
@@ -326,6 +427,8 @@ servers:
 tags:
   - name: assets
     description: Per-asset risk metrics
+  - name: exposure
+    description: Blend reserve exposure compared with Keel's capacity
   - name: meta
     description: Service health and methodology version
 
@@ -426,6 +529,56 @@ paths:
               examples:
                 campuran:
                   $ref: '#/components/examples/AssetListMixed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /exposures:
+    get:
+      tags: [exposure]
+      summary: Blend reserve exposure compared with Keel's capacity, per asset
+      description: |
+        For every asset that is a reserve in any Blend v2 pool Keel reads, returns
+        what is supplied in total and per pool, what it is worth in USDC where a
+        price exists, and, for a monitored asset, how that compares with `C_max`
+        (`maxSafeCollateral`). The rule is `docs/methodology/12-exposure-comparison.md`;
+        the decisions are DEC-025 (with sections 3.1 and 3.2), DEC-027 and DEC-028.
+
+        **Every reserve of every pool appears.** A row is never filtered out because no
+        comparison was made for it. `coverage` says whether one was: `MONITORED` rows
+        carry a verdict, and `QUOTE_ASSET` and `NOT_MONITORED` rows carry none and are
+        not errors (DEC-028).
+
+        **Supplied is an upper bound.** A pool's reserve keeps one `b_supply` that
+        includes supply no user has enabled as collateral, and reserve level data
+        cannot separate the two (DEC-025 section 2). Every supplied amount and every
+        USDC figure derived from it is labelled so by `suppliedBasis`.
+
+        Rows that have an `asset` are sorted by `asset.code`, then `asset.issuer`,
+        ascending in byte order. Rows whose `asset` is null come after them, sorted by
+        `contractAddress`, ascending (DEC-003 section 14). Pools within a row are sorted
+        by `poolAddress`, ascending. The order is part
+        of the contract so that two responses to the same inputs are identical.
+        DEC-028 section 5 item 2 leaves the sort key to the contract; Al accepted this
+        one on 24 November 2026.
+
+        An empty `items` array with HTTP 200 means no pool reading is stored yet. It is
+        not an error.
+      operationId: getExposures
+      responses:
+        '200':
+          description: The exposure comparison, one row per asset
+          headers:
+            X-Keel-Staleness-Seconds:
+              $ref: '#/components/headers/Staleness'
+            X-Keel-Methodology-Version:
+              $ref: '#/components/headers/MethodologyVersion'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExposureResponse'
+              examples:
+                mixed:
+                  $ref: '#/components/examples/ExposureMixed'
         '429':
           $ref: '#/components/responses/RateLimited'
 
@@ -1683,6 +1836,473 @@ components:
                 margin" named in `maxSafeCollateralManipulation`. A fraction and not
                 a percent, as with `liquidationHaircut`.
 
+    # ------------------------------------------------------------------ exposure
+    # Added in 1.10.0. DEC-025 (sections 3.1 and 3.2), DEC-027, DEC-028, and
+    # docs/methodology/12-exposure-comparison.md.
+
+    ExposureCoverage:
+      type: string
+      enum: [MONITORED, QUOTE_ASSET, NOT_MONITORED]
+      description: |
+        Whether the comparison was made for this asset (DEC-028, points 1 to 3).
+
+        `MONITORED` Keel monitors the asset, so the comparison is made and the row
+        has a verdict. `QUOTE_ASSET` the asset is the global quote asset, in which
+        every absolute figure is denominated, so comparing it with a capacity
+        measured in itself has no meaning. This is permanent. `NOT_MONITORED` Keel
+        does not monitor the asset, so no `C_max` and no price exist. This is a
+        coverage gap that a later change to the monitored set can close.
+
+        `QUOTE_ASSET` is decided by the asset's (code, issuer) pair and never by its
+        ticker: an asset with the quote asset's code and another issuer is
+        `NOT_MONITORED` (DEC-028, point 5).
+
+    ExposureVerdict:
+      type: string
+      enum: [NO_EXPOSURE, UNKNOWN, EXCEEDS, WITHIN, EXPOSURE_UNPRICED]
+      description: |
+        Present on a `MONITORED` row and on no other (DEC-028, point 3). Never blank
+        on a `MONITORED` row. Decided in this order and the first match wins
+        (`12` section 2; DEC-025 D4 and section 3.1; DEC-027 D1 and D2):
+
+        1. `NO_EXPOSURE`: total supplied over all pools is 0, whatever `C_max` is.
+        2. `UNKNOWN`: `maxSafeCollateral` is null. Never EXCEEDS, never treated as 0.
+        3. `EXCEEDS` with `capacityIsZero: true`: `C_max` is 0.
+        4. `EXPOSURE_UNPRICED`: there is supply, `C_max` is above 0, and there is no
+           price. A price of 0 is no price.
+        5. `EXCEEDS`: `exposureUsdc` is above `maxSafeCollateral`.
+        6. `WITHIN`: `exposureUsdc` is at or below `maxSafeCollateral`. The boundary is
+           inclusive: exactly equal is `WITHIN`.
+
+        Rows 5 and 6 are decided by comparing the two amounts exactly. They never
+        depend on the shown `ratioA`, which is a display. A consumer must not
+        recompute the verdict from any other field.
+
+    ExposureBindingTerm:
+      type: string
+      enum: [LIQUIDATION, MANIPULATION]
+      description: |
+        Which term of `C_max` is the smaller (`12` section 4). A tie names
+        `LIQUIDATION`, because it is the term that always exists (DEC-025 section 3.2,
+        item B3b); both terms are still reported, so a tie is visible. When the
+        manipulation term is unreachable, `LIQUIDATION`.
+
+    ExposureManipulationState:
+      type: string
+      enum: [REACHABLE, UNREACHABLE, FREE_TO_MOVE]
+      description: |
+        The state of the manipulation term of `C_max` (`12` sections 4 and 6).
+
+        `REACHABLE` a real cost to reach the critical price exists. `UNREACHABLE`
+        the manipulation term does not exist, `C_max` is the liquidation term alone,
+        and caveat `LIQUIDATION_TERM_ONLY` applies. `FREE_TO_MOVE` the manipulation
+        cost is 0 and `reachable` is true: the price can be moved for free. It is shown
+        as that statement and never as a ratio, and `ratioMan` is null.
+
+    ExposureCaveat:
+      type: object
+      required: [code, text]
+      properties:
+        code:
+          type: string
+          enum:
+            - CHOSEN_NOT_CALIBRATED
+            - LIQUIDATION_TERM_ONLY
+            - PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+        text:
+          type: string
+          description: A sentence that must be shown beside the headline verdict
+      description: |
+        One of the three caveats of `12` section 6 (DEC-025 D6). Always shown beside
+        the headline and never only in a Detail view. Present on `MONITORED` rows and
+        on no other. `LIQUIDATION_TERM_ONLY` is present exactly when
+        `manipulationState` is `UNREACHABLE`. The other two are on every `MONITORED`
+        row. No record names a field for the caveats; a code with its text is the
+        shape that lets a consumer both branch and display. Accepted by Al on
+        24 November 2026.
+
+    ExposureCaveatNotShown:
+      type: object
+      required: [code, reason, text]
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum: [LIQUIDATION_TERM_ONLY]
+          description: The caveat that is not shown on this row
+        reason:
+          type: string
+          enum: [NO_CAPACITY_FIGURE]
+          description: |
+            `NO_CAPACITY_FIGURE`: Keel produced no `C_max` for the asset, so there is no
+            liquidation term and no reachability figure for the caveat to describe
+            (DEC-025 section 3.4, item 2).
+        text:
+          type: string
+          description: A sentence that may be shown in place of the caveat
+      description: |
+        Added in 1.11.0. A caveat of `12` section 6 that the methodology removes on
+        this row, with the reason. Scoped to the one removal DEC-025 section 3.4 item 2
+        records: it is not a list of every caveat that does not apply on every row. A
+        `REACHABLE` row has no entry here although it shows no `LIQUIDATION_TERM_ONLY`,
+        because that caveat never applied to it. Accepted by Al on 28 November 2026.
+
+    ExposurePool:
+      type: object
+      description: |
+        One pool's share of an asset's reserve. A breakdown and never a verdict
+        (DEC-025 D2): there is no verdict, no ratio and no `C_max` on a pool row.
+      required: [poolAddress, poolLedgerSeq, suppliedUnits, exposureUsdc]
+      additionalProperties: false
+      properties:
+        poolAddress:
+          type: string
+          pattern: '^C[A-Z2-7]{55}$'
+          description: The Blend v2 pool contract address (a Soroban contract StrKey)
+        poolLedgerSeq:
+          type: integer
+          format: int64
+          description: |
+            `L_pool` of this pool: the ledger at which it was read. Pools are read one
+            after the other and each remote call takes its own ledger, so two pools of
+            one asset can carry different values (DEC-025 section 3.2, item 1).
+        suppliedUnits:
+          $ref: '#/components/schemas/Decimal'
+          description: |
+            The reserve's total supplied in this pool, in whole units of the asset,
+            **an upper bound** (`suppliedBasis`). Rounded down from bTokens, as
+            `floor(b_supply x b_rate / 10^12)` in the token's smallest unit
+            (DEC-025 section 3.1, item 2).
+        exposureUsdc:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: |
+            `suppliedUnits` times the mid price, in USDC. **Null when there is no price**
+            (DEC-027 D3), including when `suppliedUnits` is 0. Null is never 0.
+
+    ExposureRowCommon:
+      type: object
+      description: The members every asset row carries, whatever its `coverage` (DEC-028, point 4)
+      required:
+        - contractAddress
+        - ledgerSeq
+        - methodologyVersion
+        - suppliedUnits
+        - exposureUsdc
+        - poolLedgerSeqMin
+        - poolLedgerSeqMax
+        - pools
+      properties:
+        contractAddress:
+          type: string
+          pattern: '^C[A-Z2-7]{55}$'
+          description: |
+            The reserve's token contract address, exactly as the Blend pool names it.
+            Present on every row and the one key every row has: a classic asset's
+            address is derived from its code and issuer, and a token that is not a
+            classic asset has this and nothing else (DEC-003 section 14). Added in 1.12.0.
+        ledgerSeq:
+          type: integer
+          format: int64
+          description: |
+            `LedgerSeq` of this row (`CLAUDE.md`, rule 1). On a `MONITORED` row it equals
+            `keelLedgerSeq`. On the other two it equals `poolLedgerSeqMax`, because no
+            Keel reading exists for them. DEC-028 point 4 requires `LedgerSeq` on every
+            row and no record says which ledger it is when there is no Keel reading;
+            Al accepted this choice on 24 November 2026.
+        methodologyVersion:
+          type: string
+        suppliedUnits:
+          $ref: '#/components/schemas/Decimal'
+          description: |
+            Total supplied over all pools holding the asset, in whole units of the
+            asset, **an upper bound** (`suppliedBasis`). The sum of the pool rows.
+        exposureUsdc:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: |
+            The sum over pools of supplied times the mid price, in USDC, **an upper
+            bound**. Null when there is no price (DEC-027 D3). Always null on a
+            `QUOTE_ASSET` or `NOT_MONITORED` row, where no price exists (DEC-028,
+            point 4). Null is never 0, and a consumer renders it as "unknown", not 0.
+        poolLedgerSeqMin:
+          type: integer
+          format: int64
+          description: The smallest `poolLedgerSeq` over the pools holding the asset
+        poolLedgerSeqMax:
+          type: integer
+          format: int64
+          description: |
+            The largest `poolLedgerSeq` over the pools holding the asset. Equal to
+            `poolLedgerSeqMin` for an asset in one pool, or in pools read at one ledger.
+        pools:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/ExposurePool' }
+
+    ExposureRowMonitored:
+      description: |
+        `coverage: MONITORED`. The only row with a verdict (DEC-028, point 3). Every
+        member listed here is present, and a ratio or amount that does not exist is
+        null and never 0. `ratioA`, `ratioLiq` and `ratioMan` are shown to
+        `ratioDisplay` places, rounded up from the exact quotient (DEC-025 section 3.2).
+      allOf:
+        - $ref: '#/components/schemas/ExposureRowCommon'
+        - type: object
+          required:
+            - coverage
+            - asset
+            - verdict
+            - capacityIsZero
+            - midPrice
+            - maxSafeCollateral
+            - maxSafeCollateralLiquidation
+            - maxSafeCollateralManipulation
+            - sellDepthAtLiquidationDelta
+            - manipulationState
+            - bindingTerm
+            - ratioA
+            - ratioLiq
+            - ratioMan
+            - caveats
+            - caveatsNotShown
+            - keelLedgerSeq
+            - ledgerGap
+          properties:
+            coverage:
+              const: MONITORED
+            asset:
+              $ref: '#/components/schemas/Asset'
+            verdict:
+              $ref: '#/components/schemas/ExposureVerdict'
+            capacityIsZero:
+              type: boolean
+              description: |
+                True exactly when `C_max` is 0 and the verdict is `EXCEEDS` (the row 3
+                case, shown as "EXCEEDS (C_max = 0)"). It is false on every other row.
+                `ratioA` is null when it is true. DEC-025 section 6 left open whether this
+                is a sixth verdict value. Al accepted a field on 24 November 2026, so
+                the verdict enum stays at five values.
+            midPrice:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                Keel's own USDC mid price of the asset at `keelLedgerSeq`, which is the
+                price used for `exposureUsdc`, and not the price of the oracle a Blend
+                pool is configured with (DEC-025 section 3.2, item C8). Null when there
+                is no price, and a price of 0 is also sent as null (DEC-027 D2).
+            maxSafeCollateral:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                `C_max`, the aggregate capacity of the whole market for the asset in
+                USDC (`08-collateral.md`; DEC-025 D5), the smaller of the next two. Null
+                when Keel produced none, which gives verdict `UNKNOWN` unless row 1
+                applies. It is compared with the total, never with one position.
+            maxSafeCollateralLiquidation:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: The liquidation term of `C_max`. Reported separately so a tie is visible.
+            maxSafeCollateralManipulation:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                The manipulation term of `C_max`. Null when it is unreachable or when
+                there is no `C_max`.
+            sellDepthAtLiquidationDelta:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                `D_sell(delta_liquidation)`, Keel's sell side depth of the asset at the
+                liquidation delta (`thresholds.liquidationDelta` in `/methodology`), in
+                USDC, read from the same stored reading as `maxSafeCollateral`, so it
+                is at `keelLedgerSeq`. It is the depth inside the liquidation term
+                (`maxSafeCollateralLiquidation = sellDepthAtLiquidationDelta × h`) and
+                the denominator of `ratioLiq`; no new figure is computed for it. It is
+                the depth the SOW 2 Deliverable 1 view places beside exposure and
+                `C_max`. Null when the reading holds no depth at that delta. A value of
+                0 is a measured empty book, not an absence. Added in 1.13.0.
+            manipulationState:
+              oneOf:
+                - $ref: '#/components/schemas/ExposureManipulationState'
+                - type: 'null'
+              description: Null when there is no `C_max`
+            bindingTerm:
+              oneOf:
+                - $ref: '#/components/schemas/ExposureBindingTerm'
+                - type: 'null'
+              description: Null when there is no `C_max`
+            ratioA:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                `R_A = exposureUsdc / maxSafeCollateral`, the headline ratio, shown to
+                `ratioDisplay` places, rounded up. **Exists only when the verdict is
+                `EXCEEDS` with `capacityIsZero` false, or `WITHIN`**; null otherwise,
+                including under `NO_EXPOSURE` (DEC-025 section 3.2, item B7). Because it
+                is rounded up, a ratio just under 1 can read `1.000000` beside
+                `WITHIN`, but a ratio above 1 never reads 1.000000 or less beside
+                `EXCEEDS`. It is never an input to the verdict.
+            ratioLiq:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                `R_liq = exposureUsdc / D_sell(delta_liquidation)`, a Detail figure with
+                **no threshold**, same display rule as `ratioA`. **Not on the scale of
+                `ratioA`**, because `h` and `m` separate them (`12` section 4). Null
+                when its denominator is 0, when `exposureUsdc` is null, and on the
+                rows that produce no ratio.
+            ratioMan:
+              oneOf:
+                - $ref: '#/components/schemas/Decimal'
+                - type: 'null'
+              description: |
+                `R_man = exposureUsdc / MC_orderbookOnly(delta_critical)`, a Detail
+                figure with **no threshold**, same display rule, not on the scale of
+                `ratioA`. Null when the manipulation term is unreachable, when its cost
+                is 0 (`manipulationState: FREE_TO_MOVE`), when `exposureUsdc` is null,
+                and on the rows that produce no ratio.
+            caveats:
+              type: array
+              items: { $ref: '#/components/schemas/ExposureCaveat' }
+              description: Always at least two items on a `MONITORED` row
+            caveatsNotShown:
+              type: array
+              items: { $ref: '#/components/schemas/ExposureCaveatNotShown' }
+              description: |
+                Caveats removed on this row, with the reason (DEC-025 section 3.4, item
+                2). One `LIQUIDATION_TERM_ONLY` entry with reason `NO_CAPACITY_FIGURE`
+                exactly when `maxSafeCollateral` is null; empty otherwise. Required, so
+                that an empty list is never read as a missing field. Added in 1.11.0.
+            keelLedgerSeq:
+              type: integer
+              format: int64
+              description: |
+                `L_keel`, the ledger of the Keel reading that produced `maxSafeCollateral`
+                and `midPrice`.
+            ledgerGap:
+              type: integer
+              minimum: 0
+              description: |
+                The largest `| poolLedgerSeq - keelLedgerSeq |` over the pools holding
+                the asset, which equals the larger of `| poolLedgerSeqMin - keelLedgerSeq |`
+                and `| poolLedgerSeqMax - keelLedgerSeq |`. An integer count of ledgers.
+                An absolute value, with every ledger number shown so the direction is
+                recoverable. There is no threshold, no refusal and no flag, and the gap
+                never changes the verdict (DEC-025 D3 and section 3.2). Unrelated to
+                `MaxLedgerSpan` (DEC-011).
+      unevaluatedProperties: false
+
+    ExposureRowQuoteAsset:
+      description: |
+        `coverage: QUOTE_ASSET`. No verdict, no `C_max`, no ratio, no binding term, no
+        caveats, no `keelLedgerSeq` and no `ledgerGap` (DEC-028, point 3). Shows what
+        was read: the supplied amount, labelled an upper bound, in total and per pool.
+        The amount is not converted: the quote asset is the unit every absolute figure
+        is written in (DEC-028 section 3).
+      allOf:
+        - $ref: '#/components/schemas/ExposureRowCommon'
+        - type: object
+          required: [coverage, asset]
+          properties:
+            coverage:
+              const: QUOTE_ASSET
+            asset:
+              $ref: '#/components/schemas/Asset'
+            exposureUsdc:
+              type: 'null'
+      unevaluatedProperties: false
+
+    ExposureRowNotMonitored:
+      description: |
+        `coverage: NOT_MONITORED`. Same members as `QUOTE_ASSET`, except that `asset` is
+        null: Keel holds no code and issuer for a reserve it does not monitor, and a
+        token that is not a classic asset has none to hold, so the row is identified by
+        `contractAddress` (DEC-003 section 14). Not an error, not an empty state and not
+        a zero: it is a status with a quantity (DEC-028 section 4). It is not `UNKNOWN`,
+        because the question of a verdict was never asked.
+      allOf:
+        - $ref: '#/components/schemas/ExposureRowCommon'
+        - type: object
+          required: [coverage, asset]
+          properties:
+            coverage:
+              const: NOT_MONITORED
+            asset:
+              type: 'null'
+            exposureUsdc:
+              type: 'null'
+      unevaluatedProperties: false
+
+    ExposureRow:
+      description: |
+        One asset's row, discriminated by `coverage` (DEC-028 section 4). Keyed in the
+        response by (code, issuer) and never by ticker.
+      oneOf:
+        - $ref: '#/components/schemas/ExposureRowMonitored'
+        - $ref: '#/components/schemas/ExposureRowQuoteAsset'
+        - $ref: '#/components/schemas/ExposureRowNotMonitored'
+      discriminator:
+        propertyName: coverage
+        mapping:
+          MONITORED: '#/components/schemas/ExposureRowMonitored'
+          QUOTE_ASSET: '#/components/schemas/ExposureRowQuoteAsset'
+          NOT_MONITORED: '#/components/schemas/ExposureRowNotMonitored'
+
+    ExposureResponse:
+      type: object
+      required: [items, coverageCounts, ratioDisplay, suppliedBasis, methodologyVersion]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/ExposureRow' }
+        coverageCounts:
+          type: object
+          description: |
+            How many asset rows carry each `coverage`, to be shown beside the table so
+            a reader sees how much of it was compared (DEC-028). It counts rows of
+            `items`.
+          required: [monitored, quoteAsset, notMonitored]
+          additionalProperties: false
+          properties:
+            monitored: { type: integer, minimum: 0 }
+            quoteAsset: { type: integer, minimum: 0 }
+            notMonitored: { type: integer, minimum: 0 }
+        ratioDisplay:
+          type: object
+          description: |
+            How `ratioA`, `ratioLiq` and `ratioMan` are rounded for display. Stated in
+            the response so a consumer does not have to know it. The places are chosen,
+            not calibrated.
+          required: [decimalPlaces, rounding]
+          additionalProperties: false
+          properties:
+            decimalPlaces:
+              type: integer
+              const: 6
+            rounding:
+              type: string
+              const: CEILING
+              description: Towards the larger value, taken from the exact quotient
+        suppliedBasis:
+          type: string
+          const: UPPER_BOUND
+          description: |
+            Every `suppliedUnits` and `exposureUsdc` in this response is an upper
+            bound, and must be labelled as one wherever it is shown (DEC-025 D1).
+        methodologyVersion:
+          type: string
+
     Error:
       type: object
       required: [error]
@@ -2415,13 +3035,20 @@ components:
     AssetListMixed:
       summary: An asset list with a mix of bands
       description: |
-        Every row here carries `bandConfidence: full`. The `partial` case is real
-        and occurs on this endpoint too; the `assetBrokenBook` detail example shows
-        it. A dedicated list example holding a partial row is still missing, which
-        is recorded as an open item in DEC-003 section 6.
+        The first three rows carry `bandConfidence: full`. The fourth is the
+        `partial` case, which is real and occurs on this endpoint too (DEC-003
+        section 6, question 5, answered 24 November 2026).
+
+        The fourth row is USTRY/USDC at ledger 61340263, taken field by field from
+        the `assetBrokenBook` detail example, which is a real state on the ledger
+        and not an invented one. Its `ledgerSeq` therefore differs from the other
+        three rows, which a live list would not show: the rows of a live list share
+        one scan. Read it as the shape of a partial row, not as a list a server
+        would send at one instant. `partial` means six flags could not be assessed,
+        so the band is a floor and can only be worse than reported.
       value:
         total: 53
-        limit: 3
+        limit: 4
         offset: 0
         methodologyVersion: 1.0.8-draft
         items:
@@ -2474,6 +3101,26 @@ components:
               - HOLDER_CONCENTRATION_EXTREME
               - HOLDER_CONCENTRATION_HIGH
             ledgerSeq: 61234567
+          - asset:
+              code: USTRY
+              type: credit_alphanum12
+              issuer: GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
+            quote:
+              code: USDC
+              type: credit_alphanum4
+              issuer: GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+            midPrice: '53.8971414'
+            priceSource: book
+            depth5PctBuySide: '0.0000000'
+            maxSafeCollateral: '0.0000000'
+            band: CRITICAL
+            bandConfidence: partial
+            flags:
+              - ZERO_DEPTH_2PCT
+              - MANIPULATION_CHEAP
+              - SPREAD_EXTREME
+              - THIN_DEPTH_5PCT
+            ledgerSeq: 61340263
 
     HistoryUstry:
       summary: A time series with a data gap; note the gaps array
@@ -2523,3 +3170,328 @@ components:
             maxSafeCollateral: '90.2000000'
             band: CRITICAL
             flags: [MANIPULATION_CHEAP, THIN_DEPTH_5PCT, HOLDER_CONCENTRATION_EXTREME]
+
+    ExposureMixed:
+      summary: >-
+        exposureMixed. Nine asset rows, SYNTHETIC: every verdict, every coverage
+        status, and pools read at different ledgers.
+      description: |
+        SYNTHETIC, not an on chain reading. The figures are those of the unverified
+        draft in `testdata/fixtures-draft/exposure-comparison-draft.md`, and the codes
+        TSTA to TSTG and their issuers and pool addresses are invented. The only real
+        identity is USDC, the quote asset.
+
+        TSTA is draft case 7d: three pools read at three ledgers, so the row shows
+        `poolLedgerSeqMin` 65645390, `poolLedgerSeqMax` 65645436 and `ledgerGap` 40,
+        the distance of the pool furthest from `keelLedgerSeq`. The ratio is exactly
+        1 and the verdict is `WITHIN`, because the boundary is inclusive.
+
+        TSTB is case 1d: the exposure exceeds the capacity by 1e-7 on 1e12, which a
+        division at the default precision of 16 places would lose. The verdict is
+        `EXCEEDS` and `ratioA` reads `1.000001`, never `1.000000`.
+
+        TSTC is case 2 (`capacityIsZero` true, no ratio), TSTD is case 8
+        (`EXPOSURE_UNPRICED`, `exposureUsdc` null and not 0), TSTE is case 4
+        (`NO_EXPOSURE` with `maxSafeCollateral` shown and `ratioA` null), TSTF is case 3
+        (`UNKNOWN`). The three rows without a verdict are cases 10, 11 and 11b: TSTG,
+        USDC under its real issuer, and the code USDC under another issuer, which is
+        `NOT_MONITORED` and not `QUOTE_ASSET` (DEC-028, point 5).
+      value:
+        items:
+          - coverage: MONITORED
+            contractAddress: CRESAAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTA
+              type: credit_alphanum4
+              issuer: GSYNTHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '1000.0000000'
+            exposureUsdc: '2500.0000000'
+            poolLedgerSeqMin: 65645390
+            poolLedgerSeqMax: 65645436
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '500.0000000'
+                exposureUsdc: '1250.0000000'
+              - poolAddress: CPOOLBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645436
+                suppliedUnits: '300.0000000'
+                exposureUsdc: '750.0000000'
+              - poolAddress: CPOOLCABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645390
+                suppliedUnits: '200.0000000'
+                exposureUsdc: '500.0000000'
+            verdict: WITHIN
+            capacityIsZero: false
+            midPrice: '2.5000000'
+            maxSafeCollateral: '2500.0000000'
+            maxSafeCollateralLiquidation: '2500.0000000'
+            maxSafeCollateralManipulation: '4000.0000000'
+            sellDepthAtLiquidationDelta: '5000.0000000'
+            manipulationState: REACHABLE
+            bindingTerm: LIQUIDATION
+            ratioA: '1.000000'
+            ratioLiq: '0.500000'
+            ratioMan: '0.156250'
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
+            keelLedgerSeq: 65645430
+            ledgerGap: 40
+          - coverage: MONITORED
+            contractAddress: CRESBAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTB
+              type: credit_alphanum4
+              issuer: GSYNTHBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '1000000000000.0000001'
+            exposureUsdc: '1000000000000.0000001'
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '400000000000.0000001'
+                exposureUsdc: '400000000000.0000001'
+              - poolAddress: CPOOLBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '600000000000.0000000'
+                exposureUsdc: '600000000000.0000000'
+            verdict: EXCEEDS
+            capacityIsZero: false
+            midPrice: '1.0000000'
+            maxSafeCollateral: '1000000000000.0000000'
+            maxSafeCollateralLiquidation: '1000000000000.0000000'
+            maxSafeCollateralManipulation: '2000000000000.0000000'
+            sellDepthAtLiquidationDelta: '2000000000000.0000000'
+            manipulationState: REACHABLE
+            bindingTerm: LIQUIDATION
+            ratioA: '1.000001'
+            ratioLiq: '0.500001'
+            ratioMan: '0.125001'
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
+            keelLedgerSeq: 65645430
+            ledgerGap: 3
+          - coverage: MONITORED
+            contractAddress: CRESCAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTC
+              type: credit_alphanum4
+              issuer: GSYNTHCABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '100.0000000'
+            exposureUsdc: '200.0000000'
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '100.0000000'
+                exposureUsdc: '200.0000000'
+            verdict: EXCEEDS
+            capacityIsZero: true
+            midPrice: '2.0000000'
+            maxSafeCollateral: '0.0000000'
+            maxSafeCollateralLiquidation: '0.0000000'
+            maxSafeCollateralManipulation: null
+            sellDepthAtLiquidationDelta: '0.0000000'
+            manipulationState: UNREACHABLE
+            bindingTerm: LIQUIDATION
+            ratioA: null
+            ratioLiq: null
+            ratioMan: null
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: LIQUIDATION_TERM_ONLY
+                text: 'The manipulation term is unreachable, so this verdict comes from the liquidation term only.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
+            keelLedgerSeq: 65645430
+            ledgerGap: 3
+          - coverage: MONITORED
+            contractAddress: CRESDAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTD
+              type: credit_alphanum4
+              issuer: GSYNTHDABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '100.0000000'
+            exposureUsdc: null
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '100.0000000'
+                exposureUsdc: null
+            verdict: EXPOSURE_UNPRICED
+            capacityIsZero: false
+            midPrice: null
+            maxSafeCollateral: '3000.0000000'
+            maxSafeCollateralLiquidation: '3000.0000000'
+            maxSafeCollateralManipulation: '5000.0000000'
+            sellDepthAtLiquidationDelta: '6000.0000000'
+            manipulationState: REACHABLE
+            bindingTerm: LIQUIDATION
+            ratioA: null
+            ratioLiq: null
+            ratioMan: null
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
+            keelLedgerSeq: 65645430
+            ledgerGap: 3
+          - coverage: MONITORED
+            contractAddress: CRESEAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTE
+              type: credit_alphanum4
+              issuer: GSYNTHEABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '0.0000000'
+            exposureUsdc: '0.0000000'
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '0.0000000'
+                exposureUsdc: '0.0000000'
+            verdict: NO_EXPOSURE
+            capacityIsZero: false
+            midPrice: '2.0000000'
+            maxSafeCollateral: '3000.0000000'
+            maxSafeCollateralLiquidation: '3000.0000000'
+            maxSafeCollateralManipulation: '5000.0000000'
+            sellDepthAtLiquidationDelta: '6000.0000000'
+            manipulationState: REACHABLE
+            bindingTerm: LIQUIDATION
+            ratioA: null
+            ratioLiq: null
+            ratioMan: null
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
+            keelLedgerSeq: 65645430
+            ledgerGap: 3
+          - coverage: MONITORED
+            contractAddress: CRESFAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset:
+              code: TSTF
+              type: credit_alphanum4
+              issuer: GSYNTHFABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+            ledgerSeq: 65645430
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '100.0000000'
+            exposureUsdc: '200.0000000'
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '100.0000000'
+                exposureUsdc: '200.0000000'
+            verdict: UNKNOWN
+            capacityIsZero: false
+            midPrice: '2.0000000'
+            maxSafeCollateral: null
+            maxSafeCollateralLiquidation: null
+            maxSafeCollateralManipulation: null
+            sellDepthAtLiquidationDelta: null
+            manipulationState: null
+            bindingTerm: null
+            ratioA: null
+            ratioLiq: null
+            ratioMan: null
+            caveats:
+              - code: CHOSEN_NOT_CALIBRATED
+                text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
+              - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
+                text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown:
+              - code: LIQUIDATION_TERM_ONLY
+                reason: NO_CAPACITY_FIGURE
+                text: 'Not shown: Keel produced no capacity figure for this asset, so there is no liquidation term and no reachability figure to describe.'
+            keelLedgerSeq: 65645430
+            ledgerGap: 3
+          - coverage: QUOTE_ASSET
+            contractAddress: CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75
+            asset:
+              code: USDC
+              type: credit_alphanum4
+              issuer: GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+            ledgerSeq: 65645433
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '5000000.0000000'
+            exposureUsdc: null
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '5000000.0000000'
+                exposureUsdc: null
+          - coverage: NOT_MONITORED
+            contractAddress: CRESGAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset: null
+            ledgerSeq: 65645433
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '100.0000000'
+            exposureUsdc: null
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '40.0000000'
+                exposureUsdc: null
+              - poolAddress: CPOOLBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '60.0000000'
+                exposureUsdc: null
+          - coverage: NOT_MONITORED
+            contractAddress: CRESHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+            asset: null
+            ledgerSeq: 65645433
+            methodologyVersion: '1.0.8-draft'
+            suppliedUnits: '5000000.0000000'
+            exposureUsdc: null
+            poolLedgerSeqMin: 65645433
+            poolLedgerSeqMax: 65645433
+            pools:
+              - poolAddress: CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
+                poolLedgerSeq: 65645433
+                suppliedUnits: '5000000.0000000'
+                exposureUsdc: null
+        coverageCounts:
+          monitored: 6
+          quoteAsset: 1
+          notMonitored: 2
+        ratioDisplay:
+          decimalPlaces: 6
+          rounding: CEILING
+        suppliedBasis: UPPER_BOUND
+        methodologyVersion: '1.0.8-draft'

@@ -201,6 +201,11 @@ export function createKeelApi(options: KeelApiOptions = {}) {
       );
     },
 
+    /** Blend v2 reserve exposure beside Keel's capacity, per asset. Never cached: it is a live reading. */
+    exposures() {
+      return call((signal) => client.GET('/exposures', { signal }));
+    },
+
     history(assetId: string, query: HistoryQuery = {}) {
       return call((signal) =>
         client.GET('/asset/{assetId}/history', {
