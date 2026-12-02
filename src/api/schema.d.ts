@@ -61,6 +61,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/exposures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Blend reserve exposure compared with Keel's capacity, per asset
+         * @description For every asset that is a reserve in any Blend v2 pool Keel reads, returns
+         *     what is supplied in total and per pool, what it is worth in USDC where a
+         *     price exists, and, for a monitored asset, how that compares with `C_max`
+         *     (`maxSafeCollateral`). The rule is `docs/methodology/12-exposure-comparison.md`;
+         *     the decisions are DEC-025 (with sections 3.1 and 3.2), DEC-027 and DEC-028.
+         *
+         *     **Every reserve of every pool appears.** A row is never filtered out because no
+         *     comparison was made for it. `coverage` says whether one was: `MONITORED` rows
+         *     carry a verdict, and `QUOTE_ASSET` and `NOT_MONITORED` rows carry none and are
+         *     not errors (DEC-028).
+         *
+         *     **Supplied is an upper bound.** A pool's reserve keeps one `b_supply` that
+         *     includes supply no user has enabled as collateral, and reserve level data
+         *     cannot separate the two (DEC-025 section 2). Every supplied amount and every
+         *     USDC figure derived from it is labelled so by `suppliedBasis`.
+         *
+         *     Rows that have an `asset` are sorted by `asset.code`, then `asset.issuer`,
+         *     ascending in byte order. Rows whose `asset` is null come after them, sorted by
+         *     `contractAddress`, ascending (DEC-003 section 14). Pools within a row are sorted
+         *     by `poolAddress`, ascending. The order is part
+         *     of the contract so that two responses to the same inputs are identical.
+         *     DEC-028 section 5 item 2 leaves the sort key to the contract; Al accepted this
+         *     one on 24 November 2026.
+         *
+         *     An empty `items` array with HTTP 200 means no pool reading is stored yet. It is
+         *     not an error.
+         */
+        get: operations["getExposures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/asset/{assetId}/depth": {
         parameters: {
             query?: never;
@@ -941,6 +986,362 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /**
+         * @description Whether the comparison was made for this asset (DEC-028, points 1 to 3).
+         *
+         *     `MONITORED` Keel monitors the asset, so the comparison is made and the row
+         *     has a verdict. `QUOTE_ASSET` the asset is the global quote asset, in which
+         *     every absolute figure is denominated, so comparing it with a capacity
+         *     measured in itself has no meaning. This is permanent. `NOT_MONITORED` Keel
+         *     does not monitor the asset, so no `C_max` and no price exist. This is a
+         *     coverage gap that a later change to the monitored set can close.
+         *
+         *     `QUOTE_ASSET` is decided by the asset's (code, issuer) pair and never by its
+         *     ticker: an asset with the quote asset's code and another issuer is
+         *     `NOT_MONITORED` (DEC-028, point 5).
+         * @enum {string}
+         */
+        ExposureCoverage: "MONITORED" | "QUOTE_ASSET" | "NOT_MONITORED";
+        /**
+         * @description Present on a `MONITORED` row and on no other (DEC-028, point 3). Never blank
+         *     on a `MONITORED` row. Decided in this order and the first match wins
+         *     (`12` section 2; DEC-025 D4 and section 3.1; DEC-027 D1 and D2):
+         *
+         *     1. `NO_EXPOSURE`: total supplied over all pools is 0, whatever `C_max` is.
+         *     2. `UNKNOWN`: `maxSafeCollateral` is null. Never EXCEEDS, never treated as 0.
+         *     3. `EXCEEDS` with `capacityIsZero: true`: `C_max` is 0.
+         *     4. `EXPOSURE_UNPRICED`: there is supply, `C_max` is above 0, and there is no
+         *        price. A price of 0 is no price.
+         *     5. `EXCEEDS`: `exposureUsdc` is above `maxSafeCollateral`.
+         *     6. `WITHIN`: `exposureUsdc` is at or below `maxSafeCollateral`. The boundary is
+         *        inclusive: exactly equal is `WITHIN`.
+         *
+         *     Rows 5 and 6 are decided by comparing the two amounts exactly. They never
+         *     depend on the shown `ratioA`, which is a display. A consumer must not
+         *     recompute the verdict from any other field.
+         * @enum {string}
+         */
+        ExposureVerdict: "NO_EXPOSURE" | "UNKNOWN" | "EXCEEDS" | "WITHIN" | "EXPOSURE_UNPRICED";
+        /**
+         * @description Which term of `C_max` is the smaller (`12` section 4). A tie names
+         *     `LIQUIDATION`, because it is the term that always exists (DEC-025 section 3.2,
+         *     item B3b); both terms are still reported, so a tie is visible. When the
+         *     manipulation term is unreachable, `LIQUIDATION`.
+         * @enum {string}
+         */
+        ExposureBindingTerm: "LIQUIDATION" | "MANIPULATION";
+        /**
+         * @description The state of the manipulation term of `C_max` (`12` sections 4 and 6).
+         *
+         *     `REACHABLE` a real cost to reach the critical price exists. `UNREACHABLE`
+         *     the manipulation term does not exist, `C_max` is the liquidation term alone,
+         *     and caveat `LIQUIDATION_TERM_ONLY` applies. `FREE_TO_MOVE` the manipulation
+         *     cost is 0 and `reachable` is true: the price can be moved for free. It is shown
+         *     as that statement and never as a ratio, and `ratioMan` is null.
+         * @enum {string}
+         */
+        ExposureManipulationState: "REACHABLE" | "UNREACHABLE" | "FREE_TO_MOVE";
+        /**
+         * @description One of the three caveats of `12` section 6 (DEC-025 D6). Always shown beside
+         *     the headline and never only in a Detail view. Present on `MONITORED` rows and
+         *     on no other. `LIQUIDATION_TERM_ONLY` is present exactly when
+         *     `manipulationState` is `UNREACHABLE`. The other two are on every `MONITORED`
+         *     row. No record names a field for the caveats; a code with its text is the
+         *     shape that lets a consumer both branch and display. Accepted by Al on
+         *     24 November 2026.
+         */
+        ExposureCaveat: {
+            /** @enum {string} */
+            code: "CHOSEN_NOT_CALIBRATED" | "LIQUIDATION_TERM_ONLY" | "PATH_PAYMENTS_AND_CEX_NOT_COUNTED";
+            /** @description A sentence that must be shown beside the headline verdict */
+            text: string;
+        };
+        /**
+         * @description Added in 1.11.0. A caveat of `12` section 6 that the methodology removes on
+         *     this row, with the reason. Scoped to the one removal DEC-025 section 3.4 item 2
+         *     records: it is not a list of every caveat that does not apply on every row. A
+         *     `REACHABLE` row has no entry here although it shows no `LIQUIDATION_TERM_ONLY`,
+         *     because that caveat never applied to it. Accepted by Al on 28 November 2026.
+         */
+        ExposureCaveatNotShown: {
+            /**
+             * @description The caveat that is not shown on this row
+             * @enum {string}
+             */
+            code: "LIQUIDATION_TERM_ONLY";
+            /**
+             * @description `NO_CAPACITY_FIGURE`: Keel produced no `C_max` for the asset, so there is no
+             *     liquidation term and no reachability figure for the caveat to describe
+             *     (DEC-025 section 3.4, item 2).
+             * @enum {string}
+             */
+            reason: "NO_CAPACITY_FIGURE";
+            /** @description A sentence that may be shown in place of the caveat */
+            text: string;
+        };
+        /**
+         * @description One pool's share of an asset's reserve. A breakdown and never a verdict
+         *     (DEC-025 D2): there is no verdict, no ratio and no `C_max` on a pool row.
+         */
+        ExposurePool: {
+            /** @description The Blend v2 pool contract address (a Soroban contract StrKey) */
+            poolAddress: string;
+            /**
+             * Format: int64
+             * @description `L_pool` of this pool: the ledger at which it was read. Pools are read one
+             *     after the other and each remote call takes its own ledger, so two pools of
+             *     one asset can carry different values (DEC-025 section 3.2, item 1).
+             */
+            poolLedgerSeq: number;
+            /**
+             * @description The reserve's total supplied in this pool, in whole units of the asset,
+             *     **an upper bound** (`suppliedBasis`). Rounded down from bTokens, as
+             *     `floor(b_supply x b_rate / 10^12)` in the token's smallest unit
+             *     (DEC-025 section 3.1, item 2).
+             */
+            suppliedUnits: components["schemas"]["Decimal"];
+            /**
+             * @description `suppliedUnits` times the mid price, in USDC. **Null when there is no price**
+             *     (DEC-027 D3), including when `suppliedUnits` is 0. Null is never 0.
+             */
+            exposureUsdc: components["schemas"]["Decimal"] | null;
+        };
+        /** @description The members every asset row carries, whatever its `coverage` (DEC-028, point 4) */
+        ExposureRowCommon: {
+            /**
+             * @description The reserve's token contract address, exactly as the Blend pool names it.
+             *     Present on every row and the one key every row has: a classic asset's
+             *     address is derived from its code and issuer, and a token that is not a
+             *     classic asset has this and nothing else (DEC-003 section 14). Added in 1.12.0.
+             */
+            contractAddress: string;
+            /**
+             * Format: int64
+             * @description `LedgerSeq` of this row (`CLAUDE.md`, rule 1). On a `MONITORED` row it equals
+             *     `keelLedgerSeq`. On the other two it equals `poolLedgerSeqMax`, because no
+             *     Keel reading exists for them. DEC-028 point 4 requires `LedgerSeq` on every
+             *     row and no record says which ledger it is when there is no Keel reading;
+             *     Al accepted this choice on 24 November 2026.
+             */
+            ledgerSeq: number;
+            methodologyVersion: string;
+            /**
+             * @description Total supplied over all pools holding the asset, in whole units of the
+             *     asset, **an upper bound** (`suppliedBasis`). The sum of the pool rows.
+             */
+            suppliedUnits: components["schemas"]["Decimal"];
+            /**
+             * @description The sum over pools of supplied times the mid price, in USDC, **an upper
+             *     bound**. Null when there is no price (DEC-027 D3). Always null on a
+             *     `QUOTE_ASSET` or `NOT_MONITORED` row, where no price exists (DEC-028,
+             *     point 4). Null is never 0, and a consumer renders it as "unknown", not 0.
+             */
+            exposureUsdc: components["schemas"]["Decimal"] | null;
+            /**
+             * Format: int64
+             * @description The smallest `poolLedgerSeq` over the pools holding the asset
+             */
+            poolLedgerSeqMin: number;
+            /**
+             * Format: int64
+             * @description The largest `poolLedgerSeq` over the pools holding the asset. Equal to
+             *     `poolLedgerSeqMin` for an asset in one pool, or in pools read at one ledger.
+             */
+            poolLedgerSeqMax: number;
+            pools: components["schemas"]["ExposurePool"][];
+        };
+        /**
+         * @description `coverage: MONITORED`. The only row with a verdict (DEC-028, point 3). Every
+         *     member listed here is present, and a ratio or amount that does not exist is
+         *     null and never 0. `ratioA`, `ratioLiq` and `ratioMan` are shown to
+         *     `ratioDisplay` places, rounded up from the exact quotient (DEC-025 section 3.2).
+         */
+        ExposureRowMonitored: components["schemas"]["ExposureRowCommon"] & {
+            /** @constant */
+            coverage: "MONITORED";
+            asset: components["schemas"]["Asset"];
+            verdict: components["schemas"]["ExposureVerdict"];
+            /**
+             * @description True exactly when `C_max` is 0 and the verdict is `EXCEEDS` (the row 3
+             *     case, shown as "EXCEEDS (C_max = 0)"). It is false on every other row.
+             *     `ratioA` is null when it is true. DEC-025 section 6 left open whether this
+             *     is a sixth verdict value. Al accepted a field on 24 November 2026, so
+             *     the verdict enum stays at five values.
+             */
+            capacityIsZero: boolean;
+            /**
+             * @description Keel's own USDC mid price of the asset at `keelLedgerSeq`, which is the
+             *     price used for `exposureUsdc`, and not the price of the oracle a Blend
+             *     pool is configured with (DEC-025 section 3.2, item C8). Null when there
+             *     is no price, and a price of 0 is also sent as null (DEC-027 D2).
+             */
+            midPrice: components["schemas"]["Decimal"] | null;
+            /**
+             * @description `C_max`, the aggregate capacity of the whole market for the asset in
+             *     USDC (`08-collateral.md`; DEC-025 D5), the smaller of the next two. Null
+             *     when Keel produced none, which gives verdict `UNKNOWN` unless row 1
+             *     applies. It is compared with the total, never with one position.
+             */
+            maxSafeCollateral: components["schemas"]["Decimal"] | null;
+            /** @description The liquidation term of `C_max`. Reported separately so a tie is visible. */
+            maxSafeCollateralLiquidation: components["schemas"]["Decimal"] | null;
+            /**
+             * @description The manipulation term of `C_max`. Null when it is unreachable or when
+             *     there is no `C_max`.
+             */
+            maxSafeCollateralManipulation: components["schemas"]["Decimal"] | null;
+            /**
+             * @description `D_sell(delta_liquidation)`, Keel's sell side depth of the asset at the
+             *     liquidation delta (`thresholds.liquidationDelta` in `/methodology`), in
+             *     USDC, read from the same stored reading as `maxSafeCollateral`, so it
+             *     is at `keelLedgerSeq`. It is the depth inside the liquidation term
+             *     (`maxSafeCollateralLiquidation = sellDepthAtLiquidationDelta × h`) and
+             *     the denominator of `ratioLiq`; no new figure is computed for it. It is
+             *     the depth the SOW 2 Deliverable 1 view places beside exposure and
+             *     `C_max`. Null when the reading holds no depth at that delta. A value of
+             *     0 is a measured empty book, not an absence. Added in 1.13.0.
+             */
+            sellDepthAtLiquidationDelta: components["schemas"]["Decimal"] | null;
+            /** @description Null when there is no `C_max` */
+            manipulationState: components["schemas"]["ExposureManipulationState"] | null;
+            /** @description Null when there is no `C_max` */
+            bindingTerm: components["schemas"]["ExposureBindingTerm"] | null;
+            /**
+             * @description `R_A = exposureUsdc / maxSafeCollateral`, the headline ratio, shown to
+             *     `ratioDisplay` places, rounded up. **Exists only when the verdict is
+             *     `EXCEEDS` with `capacityIsZero` false, or `WITHIN`**; null otherwise,
+             *     including under `NO_EXPOSURE` (DEC-025 section 3.2, item B7). Because it
+             *     is rounded up, a ratio just under 1 can read `1.000000` beside
+             *     `WITHIN`, but a ratio above 1 never reads 1.000000 or less beside
+             *     `EXCEEDS`. It is never an input to the verdict.
+             */
+            ratioA: components["schemas"]["Decimal"] | null;
+            /**
+             * @description `R_liq = exposureUsdc / D_sell(delta_liquidation)`, a Detail figure with
+             *     **no threshold**, same display rule as `ratioA`. **Not on the scale of
+             *     `ratioA`**, because `h` and `m` separate them (`12` section 4). Null
+             *     when its denominator is 0, when `exposureUsdc` is null, and on the
+             *     rows that produce no ratio.
+             */
+            ratioLiq: components["schemas"]["Decimal"] | null;
+            /**
+             * @description `R_man = exposureUsdc / MC_orderbookOnly(delta_critical)`, a Detail
+             *     figure with **no threshold**, same display rule, not on the scale of
+             *     `ratioA`. Null when the manipulation term is unreachable, when its cost
+             *     is 0 (`manipulationState: FREE_TO_MOVE`), when `exposureUsdc` is null,
+             *     and on the rows that produce no ratio.
+             */
+            ratioMan: components["schemas"]["Decimal"] | null;
+            /** @description Always at least two items on a `MONITORED` row */
+            caveats: components["schemas"]["ExposureCaveat"][];
+            /**
+             * @description Caveats removed on this row, with the reason (DEC-025 section 3.4, item
+             *     2). One `LIQUIDATION_TERM_ONLY` entry with reason `NO_CAPACITY_FIGURE`
+             *     exactly when `maxSafeCollateral` is null; empty otherwise. Required, so
+             *     that an empty list is never read as a missing field. Added in 1.11.0.
+             */
+            caveatsNotShown: components["schemas"]["ExposureCaveatNotShown"][];
+            /**
+             * Format: int64
+             * @description `L_keel`, the ledger of the Keel reading that produced `maxSafeCollateral`
+             *     and `midPrice`.
+             */
+            keelLedgerSeq: number;
+            /**
+             * @description The largest `| poolLedgerSeq - keelLedgerSeq |` over the pools holding
+             *     the asset, which equals the larger of `| poolLedgerSeqMin - keelLedgerSeq |`
+             *     and `| poolLedgerSeqMax - keelLedgerSeq |`. An integer count of ledgers.
+             *     An absolute value, with every ledger number shown so the direction is
+             *     recoverable. There is no threshold, no refusal and no flag, and the gap
+             *     never changes the verdict (DEC-025 D3 and section 3.2). Unrelated to
+             *     `MaxLedgerSpan` (DEC-011).
+             */
+            ledgerGap: number;
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            coverage: "MONITORED";
+        };
+        /**
+         * @description `coverage: QUOTE_ASSET`. No verdict, no `C_max`, no ratio, no binding term, no
+         *     caveats, no `keelLedgerSeq` and no `ledgerGap` (DEC-028, point 3). Shows what
+         *     was read: the supplied amount, labelled an upper bound, in total and per pool.
+         *     The amount is not converted: the quote asset is the unit every absolute figure
+         *     is written in (DEC-028 section 3).
+         */
+        ExposureRowQuoteAsset: components["schemas"]["ExposureRowCommon"] & {
+            /** @constant */
+            coverage: "QUOTE_ASSET";
+            asset: components["schemas"]["Asset"];
+            exposureUsdc?: null;
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            coverage: "QUOTE_ASSET";
+        };
+        /**
+         * @description `coverage: NOT_MONITORED`. Same members as `QUOTE_ASSET`, except that `asset` is
+         *     null: Keel holds no code and issuer for a reserve it does not monitor, and a
+         *     token that is not a classic asset has none to hold, so the row is identified by
+         *     `contractAddress` (DEC-003 section 14). Not an error, not an empty state and not
+         *     a zero: it is a status with a quantity (DEC-028 section 4). It is not `UNKNOWN`,
+         *     because the question of a verdict was never asked.
+         */
+        ExposureRowNotMonitored: components["schemas"]["ExposureRowCommon"] & {
+            /** @constant */
+            coverage: "NOT_MONITORED";
+            asset: null;
+            exposureUsdc?: null;
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            coverage: "NOT_MONITORED";
+        };
+        /**
+         * @description One asset's row, discriminated by `coverage` (DEC-028 section 4). Keyed in the
+         *     response by (code, issuer) and never by ticker.
+         */
+        ExposureRow: components["schemas"]["ExposureRowMonitored"] | components["schemas"]["ExposureRowQuoteAsset"] | components["schemas"]["ExposureRowNotMonitored"];
+        ExposureResponse: {
+            items: components["schemas"]["ExposureRow"][];
+            /**
+             * @description How many asset rows carry each `coverage`, to be shown beside the table so
+             *     a reader sees how much of it was compared (DEC-028). It counts rows of
+             *     `items`.
+             */
+            coverageCounts: {
+                monitored: number;
+                quoteAsset: number;
+                notMonitored: number;
+            };
+            /**
+             * @description How `ratioA`, `ratioLiq` and `ratioMan` are rounded for display. Stated in
+             *     the response so a consumer does not have to know it. The places are chosen,
+             *     not calibrated.
+             */
+            ratioDisplay: {
+                /** @constant */
+                decimalPlaces: 6;
+                /**
+                 * @description Towards the larger value, taken from the exact quotient
+                 * @constant
+                 */
+                rounding: "CEILING";
+            };
+            /**
+             * @description Every `suppliedUnits` and `exposureUsdc` in this response is an upper
+             *     bound, and must be labelled as one wherever it is shown (DEC-025 D1).
+             * @constant
+             */
+            suppliedBasis: "UPPER_BOUND";
+            methodologyVersion: string;
+        };
         Error: {
             error: {
                 /** @enum {string} */
@@ -1174,6 +1575,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssetListResponse"];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getExposures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The exposure comparison, one row per asset */
+            200: {
+                headers: {
+                    "X-Keel-Staleness-Seconds": components["headers"]["Staleness"];
+                    "X-Keel-Methodology-Version": components["headers"]["MethodologyVersion"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExposureResponse"];
                 };
             };
             429: components["responses"]["RateLimited"];

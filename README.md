@@ -76,6 +76,7 @@ data is.
 | `compare_assets` | 2 to 10 assets side by side |
 | `get_methodology` | Methodology version, every threshold, and the calibration note |
 | `audit_blend_pool` | A Blend lending pool's collateral caps and current supply set beside Keel's safe size for each asset (see below) |
+| `get_exposures` | Every Blend v2 reserve's supply and USDC value beside Keel's `C_max`, with the verdict `WITHIN`, `EXCEEDS`, `NO_EXPOSURE`, `UNKNOWN` or `EXPOSURE_UNPRICED`. Returns `GET /exposures` exactly as the API sends it; `asset` or `coverage` only filter the rows |
 
 **Resources:** `keel://methodology` (JSON) and `keel://report/blend-february-2026`, the open
 backtest report on the February 2026 Blend incident.
@@ -85,6 +86,12 @@ asks for an answer that states the verdict, the binding limit, the band and its 
 every unevaluated flag, and the provenance.
 
 ## Blend Pool Cap Audit
+
+**Two Blend tools, two rules.** `get_exposures` is the backend's comparison: it reads the API,
+which applies `docs/methodology/12-exposure-comparison.md` and DEC-025 in keel-backend, and
+returns those figures unchanged. `audit_blend_pool` reads the pool from Stellar itself and
+applies the rule below, which predates DEC-025 and uses its own verdict names. When the two
+disagree, `get_exposures` is the one the methodology stands behind.
 
 `audit_blend_pool` (and `npm run audit:blend`, which writes a markdown and a JSON report to
 `reports/`) reads a Blend V2 lending pool from Stellar: every reserve's collateral factor,
