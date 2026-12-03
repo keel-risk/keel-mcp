@@ -22,6 +22,7 @@ const HINTS: Partial<Record<string, string>> = {
   INVALID_ASSET_ID: 'Use CODE:ISSUER or XLM. find_asset resolves a code to its issuers.',
   RATE_LIMITED: 'The public API is rate limited. Wait a minute before retrying.',
   HISTORICAL_UNAVAILABLE: 'The historical path is temporarily unavailable. Retry later.',
+  INTERNAL: 'Keel failed on its side; this says nothing about the asset. Retry later.',
   NETWORK_ERROR: 'Check KEEL_API_URL and network access, then retry.',
 };
 

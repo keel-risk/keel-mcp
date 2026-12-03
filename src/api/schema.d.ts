@@ -1610,8 +1610,13 @@ export interface components {
         };
         Error: {
             error: {
-                /** @enum {string} */
-                code: "INVALID_ASSET_ID" | "INVALID_RANGE" | "ASSET_NOT_MONITORED" | "LEDGER_NOT_AVAILABLE" | "HISTORICAL_UNAVAILABLE" | "RATE_LIMITED";
+                /**
+                 * @description `INTERNAL` is a failure on Keel's side, always with HTTP 500 (1.16.0). Its
+                 *     message never carries the cause, which is logged; retrying later is the
+                 *     only remedy a client has.
+                 * @enum {string}
+                 */
+                code: "INVALID_ASSET_ID" | "INVALID_RANGE" | "ASSET_NOT_MONITORED" | "LEDGER_NOT_AVAILABLE" | "HISTORICAL_UNAVAILABLE" | "RATE_LIMITED" | "INTERNAL";
                 /** @description A message that may be shown directly to the user */
                 message: string;
                 detail?: {
@@ -1653,6 +1658,27 @@ export interface components {
                  *       "error": {
                  *         "code": "HISTORICAL_UNAVAILABLE",
                  *         "message": "The historical data service is currently unavailable. Current metrics remain accessible without the ledger parameter."
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /**
+         * @description The request could not be served because of a failure on Keel's side, such as the
+         *     store being unreachable. Nothing about the cause is in the body; it is logged.
+         *     Not a statement about the asset: retry later (1.16.0).
+         */
+        InternalError: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "error": {
+                 *         "code": "INTERNAL",
+                 *         "message": "The request could not be served. The failure has been logged."
                  *       }
                  *     }
                  */
@@ -1779,6 +1805,7 @@ export interface operations {
                 };
             };
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
         };
     };
     getMethodology: {
@@ -1857,6 +1884,7 @@ export interface operations {
                 };
             };
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
         };
     };
     getExposures: {
@@ -1880,6 +1908,7 @@ export interface operations {
                 };
             };
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
         };
     };
     getSignalFeed: {
@@ -1936,6 +1965,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
         };
     };
     getSignalStream: {
@@ -1983,6 +2013,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
         };
     };
     getAssetDepth: {
@@ -2044,6 +2075,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
             503: components["responses"]["HistoricalUnavailable"];
         };
     };
@@ -2133,6 +2165,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
+            500: components["responses"]["InternalError"];
             503: components["responses"]["HistoricalUnavailable"];
         };
     };
