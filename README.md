@@ -173,7 +173,7 @@ npm run inspect          # MCP Inspector against the built server
 ```
 
 The API types in `src/api/schema.d.ts` are generated from `openapi/keel-openapi.yaml`, a copy of
-the contract in [keel-backend](https://github.com/Keel-Official/keel-backend). Refresh both with
+the contract in [keel-backend](https://github.com/keel-risk/keel-backend). Refresh both with
 `npm run sync:contract` (it expects `../keel-backend`, or pass a path). A test fails when the
 copied contract's version differs from `keel.contractVersion` in `package.json`, so drift is
 visible rather than silent.
@@ -182,8 +182,11 @@ visible rather than silent.
 
 Releases run in GitHub Actions (`.github/workflows/publish.yml`), which publishes the npm
 package with provenance and then publishes `server.json` to the MCP Registry through GitHub
-OIDC. The registry grants `io.github.Keel-Official/*` to workflows in this repository, so no
-personal login or OAuth approval is involved.
+OIDC. The registry grants `io.github.Keel-Official/*` only to workflows in a repository owned by
+Keel-Official, and this repository is `keel-risk/keel-mcp` since 1 December 2026, so the workflow
+skips the registry steps here with a notice and publishes to npm only. The registry has never held
+this server; publishing it needs either a rename of `mcpName` or a release from a Keel-Official
+repository, and that is not decided yet.
 
 1. Bump `version` in `package.json`, both `version` fields in `server.json`, and
    `SERVER_VERSION` in `src/server.ts`. A test fails if they disagree.

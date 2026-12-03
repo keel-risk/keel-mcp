@@ -9,10 +9,10 @@
   "homepage": "https://keels.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keel-Official/keel-mcp.git"
+    "url": "git+https://github.com/keel-risk/keel-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/Keel-Official/keel-mcp/issues"
+    "url": "https://github.com/keel-risk/keel-mcp/issues"
   },
   "publishConfig": {
     "access": "public"
