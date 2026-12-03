@@ -387,7 +387,16 @@ info:
   # on the reasoning of 1.12.1: no schema, field, enum or example value moves, so the
   # mocks do not change. The notes above are dated records and keep their words,
   # "NOT SERVED YET" included. DEC-003 section 19 records it.
-  version: 1.15.1
+  #
+  # 1.16.0, 3 December 2026, accepted by Al the same day. The code `INTERNAL` joins `Error.code`, and a
+  # new response `InternalError` (500) is declared on every path that reads the store.
+  # The server has sent `INTERNAL` on every storage failure since the handlers were
+  # written, and the enum never held it, so a client validating against this file
+  # rejected the one response that tells it the failure is ours. Found by the Week 4
+  # regression tests (`internal/api/errors_test.go`). A minor, because an enum value
+  # is added: a client that switches exhaustively on the code must learn one more.
+  # `/methodology` reads nothing and gets no 500. DEC-003 section 20 records it.
+  version: 1.16.0
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
 
@@ -489,6 +498,8 @@ paths:
                 buildRevision: 9f8c2a1d4b7e6053c1a2f8d9e0b3c7a6d5e4f312
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /methodology:
     get:
@@ -564,6 +575,8 @@ paths:
                   $ref: '#/components/examples/AssetListMixed'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /exposures:
     get:
@@ -614,6 +627,8 @@ paths:
                   $ref: '#/components/examples/ExposureMixed'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /feed.atom:
     get:
@@ -680,6 +695,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /stream:
     get:
@@ -745,6 +762,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /asset/{assetId}/depth:
     get:
@@ -794,6 +813,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
         '503':
           $ref: '#/components/responses/HistoricalUnavailable'
 
@@ -921,6 +942,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
         '503':
           $ref: '#/components/responses/HistoricalUnavailable'
 
@@ -2718,6 +2741,11 @@ components:
                 - LEDGER_NOT_AVAILABLE
                 - HISTORICAL_UNAVAILABLE
                 - RATE_LIMITED
+                - INTERNAL
+              description: |
+                `INTERNAL` is a failure on Keel's side, always with HTTP 500 (1.16.0). Its
+                message never carries the cause, which is logged; retrying later is the
+                only remedy a client has.
             message:
               type: string
               description: A message that may be shown directly to the user
@@ -2787,6 +2815,19 @@ components:
               message: >-
                 The historical data service is currently unavailable. Current
                 metrics remain accessible without the ledger parameter.
+
+    InternalError:
+      description: |
+        The request could not be served because of a failure on Keel's side, such as the
+        store being unreachable. Nothing about the cause is in the body; it is logged.
+        Not a statement about the asset: retry later (1.16.0).
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example:
+            error:
+              code: INTERNAL
+              message: The request could not be served. The failure has been logged.
 
     RateLimited:
       description: Exceeded 60 requests per minute

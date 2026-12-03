@@ -39,7 +39,7 @@
     "keel"
   ],
   "keel": {
-    "contractVersion": "1.15.1"
+    "contractVersion": "1.16.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs",
