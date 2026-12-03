@@ -356,7 +356,38 @@ info:
   # a member; not breaking, because nothing is renamed and no enum gains a member.
   # `ExposureMixed` gains the field on its six MONITORED rows, each value the row's own
   # liquidation term divided by `h` (0.5). DEC-003 section 16 records it.
-  version: 1.13.0
+  #
+  # 1.14.0, 2 December 2026, accepted by Al the same day. `HistoryResponse` gains two
+  # required members: `collapseEvents`, the collapse events of DEC-030 and
+  # `docs/methodology/13-collapse-timeline.md`, and `collapseRule`, the three chosen
+  # constants they were computed under. SOW 2 Deliverable 2 asks for "dated markers for
+  # when an asset entered and left a collapsed state" on this endpoint. A minor, because
+  # a schema gains members; not breaking, because nothing is renamed, no enum gains a
+  # member and no existing value moves. `HistoryUstry` gains the two members and a new
+  # example, `HistoryCollapseTimeline`, carries series A of the UNVERIFIED fixture draft
+  # `testdata/fixtures-draft/collapse-timeline-draft.md`. NOT SERVED YET: the handler
+  # sends neither member until the marker code exists, and that code waits for the
+  # verified fixtures (DEC-030 section 5). DEC-003 section 17 records it, and its
+  # section 17.6 the owner's answers to the four points it raised.
+  #
+  # 1.15.0, 3 December 2026, accepted by Al the same day. Two new paths for SOW 2
+  # Deliverable 3, `GET /feed.atom` and `GET /stream`, under the new tag `signals`, and
+  # the schemas `SignalEvent`, `SignalKind` and `SignalReading` they carry. The event is
+  # defined by DEC-031 and `docs/methodology/13-collapse-timeline.md` section 11; the
+  # feed's and stream's shape, limits and paths are the answers of
+  # `docs/funding/sow-2-d3-week3-01-distribution-decision-sheet.md`. A minor, because
+  # paths and schemas are added; nothing existing moves. NOT SERVED YET. DEC-003
+  # section 18 records it, and its section 18.6 the owner's acceptance.
+  #
+  # 1.15.1, 3 December 2026, accepted by Al the same day. Text only. `/history` now sends `collapseEvents`
+  # and `collapseRule`: the marker code exists, checked against both collapse fixtures
+  # after Al verified them by hand and moved them into `testdata/fixtures/`. The
+  # descriptions of `HistoryCollapseTimeline` and `SignalTransition` named the draft
+  # paths, which no longer hold those files, and called the fixture unverified. A patch,
+  # on the reasoning of 1.12.1: no schema, field, enum or example value moves, so the
+  # mocks do not change. The notes above are dated records and keep their words,
+  # "NOT SERVED YET" included. DEC-003 section 19 records it.
+  version: 1.15.1
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
 
@@ -431,6 +462,8 @@ tags:
     description: Blend reserve exposure compared with Keel's capacity
   - name: meta
     description: Service health and methodology version
+  - name: signals
+    description: Band transitions and collapse events, as an Atom feed and a Server-Sent Events stream
 
 paths:
 
@@ -582,6 +615,137 @@ paths:
         '429':
           $ref: '#/components/responses/RateLimited'
 
+  /feed.atom:
+    get:
+      tags: [signals]
+      summary: Band transitions and collapse events as an Atom 1.0 feed
+      description: |
+        The newest 200 entries or the last 7 days, whichever is fewer, newest first
+        (decision sheet C3). One entry per `SignalEvent`. Needs no registration.
+
+        WHAT AN ENTRY IS. A band transition is a change of band between two
+        consecutive stored readings of one `horizon` series, and every one is
+        published, with none suppressed as noise (DEC-031 points 1 to 3,
+        `13-collapse-timeline.md` section 11). Collapse entries and exits under
+        DEC-030 are published beside them as their own kinds, once the marker code
+        exists; until then the feed carries `transition` only (decision sheet E).
+
+        THE ENTRY. `id` is the event's `id`, a `tag:` URI that never changes, so a
+        reader sees each event once. `updated` is the later reading's `computedAt`.
+        `content` has `type="application/json"` and holds the `SignalEvent` exactly
+        as the stream sends it, without `emittedAt`, which only the stream has
+        (DEC-031 4.1). `title` is a human line such as "USTRY LOW to CRITICAL"; it is
+        a convenience and carries nothing the content does not.
+
+        Served by `internal/api/signals.go` from the release that carries it. Only
+        `transition` events are emitted until the DEC-030 marker code exists (contract
+        1.15.0, accepted 3 December 2026, DEC-003 section 18).
+      operationId: getSignalFeed
+      parameters:
+        - $ref: '#/components/parameters/SignalAsset'
+        - $ref: '#/components/parameters/SignalKind'
+      responses:
+        '200':
+          description: The feed
+          headers:
+            X-Keel-Methodology-Version:
+              $ref: '#/components/headers/MethodologyVersion'
+          content:
+            application/atom+xml:
+              schema:
+                type: string
+                description: Each entry's `content` is one `SignalEvent` as JSON, without `emittedAt`.
+              x-keel-event:
+                $ref: '#/components/schemas/SignalEvent'
+              example: |
+                <?xml version="1.0" encoding="utf-8"?>
+                <feed xmlns="http://www.w3.org/2005/Atom">
+                  <id>tag:api.keels.app,2026:feed</id>
+                  <title>Keel band transitions and collapse events</title>
+                  <updated>2026-11-29T20:11:32Z</updated>
+                  <link rel="self" href="https://api.keels.app/v1/feed.atom"/>
+                  <author><name>Keel</name></author>
+                  <entry>
+                    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65739398/transition</id>
+                    <title>USTRY LOW to CRITICAL</title>
+                    <updated>2026-11-29T20:11:32Z</updated>
+                    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"/>
+                    <category term="transition"/>
+                    <content type="application/json">(the SignalEvent of the example signalTransition, unchanged)</content>
+                  </entry>
+                </feed>
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /stream:
+    get:
+      tags: [signals]
+      summary: Band transitions and collapse events as a Server-Sent Events stream
+      description: |
+        The same events as `/feed.atom`, pushed as they are found. Needs no
+        registration.
+
+        FRAMING. Each event is `id:` (the event's `id`), `event:` (its `kind`) and one
+        `data:` line holding the `SignalEvent` as JSON, `emittedAt` included. A comment
+        line, `: heartbeat`, is sent every 30 seconds, so a proxy does not close an
+        idle connection (decision sheet D2).
+
+        RESUME. A client that reconnects with `Last-Event-ID` receives the events after
+        that one first, up to the feed's window, then the live ones. An id outside the
+        window resumes from the start of the window (D3).
+
+        DELIVERY. The API looks for new readings every 15 seconds and fans them out to
+        every open stream (D4). DEC-031 point 4 sets the target: `emittedAt` minus the
+        later reading's `ledgerClosedAt` at most 900 seconds.
+
+        LIMITS. At most 5 open streams per IP and 500 in total. Past either, 429 with
+        `RATE_LIMITED` before the stream opens (D5).
+
+        Served by `internal/api/signals.go` from the release that carries it. Only
+        `transition` events are emitted until the DEC-030 marker code exists (contract
+        1.15.0, accepted 3 December 2026, DEC-003 section 18).
+      operationId: getSignalStream
+      parameters:
+        - $ref: '#/components/parameters/SignalAsset'
+        - $ref: '#/components/parameters/SignalKind'
+        - name: Last-Event-ID
+          in: header
+          required: false
+          description: The `id` of the last event the client received.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: An open stream of events, until the client closes it
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: |
+                  Each `data:` line is one `SignalEvent` as JSON, `emittedAt` included.
+                  OpenAPI cannot type the lines of an event stream, so the payload is named
+                  in `x-keel-event` and its example in `x-keel-event-example`.
+              x-keel-event:
+                $ref: '#/components/schemas/SignalEvent'
+              x-keel-event-example:
+                $ref: '#/components/examples/SignalTransition'
+              example: |
+                : heartbeat
+
+                id: tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65739398/transition
+                event: transition
+                data: (the SignalEvent of the example signalTransition, on one line, plus emittedAt)
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
   /asset/{assetId}/depth:
     get:
       tags: [assets]
@@ -662,6 +826,18 @@ paths:
         CONSUMED and is therefore a lower bound. This endpoint returns exactly one
         source per response and names it in `dataSource`. It defaults to
         `horizon`; ask for another by name with `source`.
+
+        COLLAPSE EVENTS ARE COMPUTED ON THE WHOLE SERIES, NOT ON WHAT CAME BACK.
+        `collapseEvents` is computed over every stored reading of this asset under
+        this `dataSource` and this `methodologyVersion` (DEC-030 points 1 and 8),
+        never over the `resolution` buckets and never over the window alone
+        (DEC-030 section 4 item 4). A one reading collapse would vanish inside an
+        hourly bucket, and an event that began before `from` would wrongly read
+        `openAtStart`. The events returned are those whose possible extent
+        overlaps `from` to `to` (see `CollapseEvent`), so an event's brackets may
+        name ledgers outside the window and outside `points`. `gaps` and a long
+        gap inside an event are different things: `gaps` are ranges with no data
+        inside the request, `longGap` is a property of one event.
       operationId: getAssetHistory
       parameters:
         - $ref: '#/components/parameters/AssetId'
@@ -737,6 +913,8 @@ paths:
               examples:
                 deretUstry:
                   $ref: '#/components/examples/HistoryUstry'
+                collapseTimeline:
+                  $ref: '#/components/examples/HistoryCollapseTimeline'
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -749,6 +927,29 @@ paths:
 components:
 
   parameters:
+
+    SignalAsset:
+      name: asset
+      in: query
+      required: false
+      description: |
+        Only the events of this asset, in the `assetId` form (`CODE:ISSUER`, or `XLM`).
+        Omitted, every monitored asset. An asset Keel does not monitor is 404
+        `ASSET_NOT_MONITORED`, not an empty feed.
+      schema:
+        type: string
+      example: USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
+
+    SignalKind:
+      name: kind
+      in: query
+      required: false
+      description: |
+        Only these kinds, comma separated. Omitted, every kind. A value outside
+        `SignalKind` is 400 `INVALID_RANGE`, as an unknown `source` is on `/history`.
+      schema:
+        type: string
+      example: collapse_entry,collapse_exit
 
     AssetId:
       name: assetId
@@ -1672,7 +1873,7 @@ components:
 
     HistoryResponse:
       type: object
-      required: [asset, quote, from, to, resolution, methodologyVersion, dataSource, points]
+      required: [asset, quote, from, to, resolution, methodologyVersion, dataSource, points, collapseRule, collapseEvents]
       properties:
         asset: { $ref: '#/components/schemas/Asset' }
         quote: { $ref: '#/components/schemas/Asset' }
@@ -1704,6 +1905,203 @@ components:
         points:
           type: array
           items: { $ref: '#/components/schemas/HistoryPoint' }
+        collapseRule: { $ref: '#/components/schemas/CollapseRule' }
+        collapseEvents:
+          type: array
+          description: |
+            The collapse events of this series that overlap the request, oldest
+            entry first. Empty, never null and never absent, when there are none.
+            See the path description for how they are computed.
+          items: { $ref: '#/components/schemas/CollapseEvent' }
+
+    CollapseRule:
+      type: object
+      description: |
+        The constants the events were computed under (DEC-030 points 4 and 6,
+        `13-collapse-timeline.md` section 3). All three are CHOSEN, NOT CALIBRATED,
+        and are sent so that a reader can see them rather than assume them.
+      required: [minCleanReadings, minCleanSpanSeconds, longGapSeconds, definition]
+      properties:
+        minCleanReadings:
+          type: integer
+          description: '`N`: clean readings needed, at least, to close an event.'
+          example: 4
+        minCleanSpanSeconds:
+          type: integer
+          description: |
+            `T`: the time those readings must span, at least, measured from the
+            first clean reading of the run to the last, never from the last
+            collapsed reading (DEC-030 section 4.1 item 1).
+          example: 3600
+        longGapSeconds:
+          type: integer
+          description: |
+            `G`: an interval between consecutive readings longer than this is a
+            long gap. Inside an event it is noted (`longGap`); inside a run of
+            clean readings it restarts the run (DEC-030 section 4.1 item 2).
+          example: 3600
+        definition:
+          type: string
+          description: The methodology file that defines the event.
+          example: docs/methodology/13-collapse-timeline.md
+
+    CollapseMarker:
+      type: object
+      description: |
+        A bracket, never a date (DEC-030 point 5). A reading proves the state only
+        at its own ledger, so the change happened after `afterLedgerSeq` and by
+        `atLedgerSeq`. On an entry, `after` is the last reading before the event and
+        `at` is the first CRITICAL reading. On an exit, `after` is the last CRITICAL
+        reading of the event and `at` is the first reading of the run of clean
+        readings that closed it, which after a long gap is not the first clean
+        reading (`13` section 6). Times are ledger close times.
+      required: [afterLedgerSeq, afterLedgerClosedAt, atLedgerSeq, atLedgerClosedAt]
+      properties:
+        afterLedgerSeq:
+          description: Null only on the entry of an event with `openAtStart` true.
+          oneOf: [{ type: integer, format: int64 }, { type: 'null' }]
+        afterLedgerClosedAt:
+          description: Null exactly when `afterLedgerSeq` is null.
+          oneOf: [{ type: string, format: date-time }, { type: 'null' }]
+        atLedgerSeq:
+          type: integer
+          format: int64
+        atLedgerClosedAt:
+          type: string
+          format: date-time
+
+    CollapseEvent:
+      type: object
+      description: |
+        One collapse event (DEC-030, `13-collapse-timeline.md`). It opens on the
+        first CRITICAL reading and closes only when at least `minCleanReadings`
+        consecutive non-CRITICAL readings span at least `minCleanSpanSeconds`.
+
+        An event is returned when its POSSIBLE EXTENT overlaps the request: from
+        `entry.afterLedgerSeq` (or `entry.atLedgerSeq` when `openAtStart`) to
+        `exit.atLedgerSeq` (or, when `ongoing`, the last stored reading of the
+        series, so a window wholly after that reading does not return it). DEC-030
+        says "overlapping the window" and does not say which span is tested; the
+        owner chose this one (DEC-003 section 17.6, point 1, and 17.7).
+
+        Draw an event as a span between its brackets, never as a point. A bracket
+        wider than `collapseRule.longGapSeconds` is uncertain and is shown as such,
+        not narrowed. `openAtStart` and `ongoing` are open ends, not dates
+        (DEC-030 section 5).
+      required: [openAtStart, ongoing, entry, exit, exitQualifiedLedgerSeq, exitQualifiedLedgerClosedAt, longestGapSeconds, longGap]
+      properties:
+        openAtStart:
+          type: boolean
+          description: |
+            True when the first CRITICAL reading is the first stored reading of the
+            series. Keel's history starts there; the collapse may have started
+            earlier. `entry.afterLedgerSeq` is then null (DEC-030 point 7).
+        ongoing:
+          type: boolean
+          description: |
+            True when the event is not closed by the last stored reading of the
+            series. `exit` and the two `exitQualified` members are then null.
+        entry: { $ref: '#/components/schemas/CollapseMarker' }
+        exit:
+          description: Null exactly when `ongoing` is true.
+          oneOf: [{ $ref: '#/components/schemas/CollapseMarker' }, { type: 'null' }]
+        exitQualifiedLedgerSeq:
+          description: |
+            The reading at which the exit condition was first met: the moment Keel
+            could first say the event had ended, and the moment the Deliverable 3
+            feed announces the exit (`13` section 9). Later than `exit.atLedgerSeq`
+            by at least `minCleanSpanSeconds`. Null when `ongoing`. DEC-003
+            section 17.6, point 3.
+          oneOf: [{ type: integer, format: int64 }, { type: 'null' }]
+        exitQualifiedLedgerClosedAt:
+          description: Null exactly when `exitQualifiedLedgerSeq` is null.
+          oneOf: [{ type: string, format: date-time }, { type: 'null' }]
+        longestGapSeconds:
+          description: |
+            The longest interval between consecutive readings inside the event,
+            which runs from `entry.atLedgerSeq` to `exit.atLedgerSeq`, or to the
+            last reading of the series when `ongoing` (DEC-030 section 4 item 3).
+            Null when only one reading lies inside, so there is no interval.
+          oneOf: [{ type: integer }, { type: 'null' }]
+        longGap:
+          type: boolean
+          description: |
+            True when `longestGapSeconds` is greater than
+            `collapseRule.longGapSeconds`. A gap inside an event is noted, never
+            read as an exit (DEC-030 point 6). False when `longestGapSeconds` is null.
+
+    SignalKind:
+      type: string
+      description: |
+        `transition`: a change of band between two consecutive readings of one series
+        (DEC-031 point 1). `collapse_entry` and `collapse_exit`: a collapse event of
+        DEC-030 opening, and qualifying as closed. The two collapse kinds are published
+        only once the marker code exists.
+      enum: [transition, collapse_entry, collapse_exit]
+
+    SignalReading:
+      type: object
+      description: One stored reading, as the bracket of an event names it.
+      required: [ledgerSeq, ledgerClosedAt, computedAt, band]
+      properties:
+        ledgerSeq:
+          type: integer
+          format: int64
+        ledgerClosedAt:
+          type: string
+          format: date-time
+        computedAt:
+          type: string
+          format: date-time
+          description: When the reading was stored. With `ledgerClosedAt`, it shows how far behind the chain the reading was when it was made.
+        band: { $ref: '#/components/schemas/Band' }
+
+    SignalEvent:
+      type: object
+      description: |
+        One event of the feed and the stream (DEC-031, `13-collapse-timeline.md`
+        section 11). The same object in both, except `emittedAt`, which only the stream
+        carries.
+
+        `earlier` and `later` are the two readings that bracket the change: the
+        consecutive pair for a `transition`; for a `collapse_entry` and a
+        `collapse_exit`, the entry or exit marker's `after` and `at` readings, the same
+        bracket `/history` sends, so the feed and the timeline give the same dates
+        (DEC-030 section 4 item 5). A `collapse_exit` is emitted when the exit
+        qualifies, which is at least `minCleanSpanSeconds` after `later`; the
+        qualifying reading is `collapseEvent.exitQualifiedLedgerSeq`. The 900 second
+        target of DEC-031 point 4 is stated for transitions. `collapseEvent` is the
+        whole DEC-030 event as `/history` sends it, on the two collapse kinds only.
+      required: [id, kind, asset, dataSource, methodologyVersion, earlier, later, flags, collapseEvent]
+      properties:
+        id:
+          type: string
+          description: |
+            `tag:api.keels.app,2026:{assetId}/{dataSource}/{methodologyVersion}/{later.ledgerSeq}/{kind}`.
+            Stable: the same event has the same id in every response and after a restart.
+        kind: { $ref: '#/components/schemas/SignalKind' }
+        asset: { $ref: '#/components/schemas/Asset' }
+        dataSource: { $ref: '#/components/schemas/DataSource' }
+        methodologyVersion:
+          type: string
+          description: The engine version of the two readings, as every output carries.
+        earlier:
+          description: Null only on a `collapse_entry` whose event is `openAtStart`, which has no reading before it.
+          oneOf: [{ $ref: '#/components/schemas/SignalReading' }, { type: 'null' }]
+        later: { $ref: '#/components/schemas/SignalReading' }
+        flags:
+          type: array
+          description: The flags triggered on `later`.
+          items: { $ref: '#/components/schemas/Flag' }
+        collapseEvent:
+          description: Null on a `transition`.
+          oneOf: [{ $ref: '#/components/schemas/CollapseEvent' }, { type: 'null' }]
+        emittedAt:
+          type: string
+          format: date-time
+          description: |
+            Stream only: when the API sent this event. `emittedAt` minus
+            `later.ledgerClosedAt` is the delivery DEC-031 point 4 bounds at 900 seconds.
 
     Health:
       type: object
@@ -3170,6 +3568,184 @@ components:
             maxSafeCollateral: '90.2000000'
             band: CRITICAL
             flags: [MANIPULATION_CHEAP, THIN_DEPTH_5PCT, HOLDER_CONCENTRATION_EXTREME]
+        collapseRule:
+          minCleanReadings: 4
+          minCleanSpanSeconds: 3600
+          longGapSeconds: 3600
+          definition: docs/methodology/13-collapse-timeline.md
+        collapseEvents:
+          - openAtStart: true
+            ongoing: true
+            entry:
+              afterLedgerSeq: null
+              afterLedgerClosedAt: null
+              atLedgerSeq: 60890120
+              atLedgerClosedAt: '2026-05-17T00:04:11Z'
+            exit: null
+            exitQualifiedLedgerSeq: null
+            exitQualifiedLedgerClosedAt: null
+            longestGapSeconds: 212313
+            longGap: true
+
+    HistoryCollapseTimeline:
+      summary: >-
+        collapseTimeline. Four collapse events on one synthetic series, SYNTHETIC
+        and taken from the hand verified fixture.
+      description: |
+        SYNTHETIC, not an on chain reading. Series A of
+        `testdata/fixtures/collapse-timeline.md`, events E1 to E4, verified by hand
+        by Al on 3 December 2026 with no difference, so this example did not move.
+        The code TSTA and its issuer are invented, and the ledgers are `100000 + 12 x
+        minutes` from midnight, not real ledgers. `internal/api` checks that
+        `/history` returns these four events for these points, member for member.
+
+        Requested with no window, so every stored reading of the series comes back
+        unbucketed. E1 opens at the start of the series and closes on the fifth
+        clean reading, because four readings 15 minutes apart span only 45 minutes.
+        E2 holds a 105 minute gap and its closing run restarted after a 90 minute
+        gap, so its exit bracket starts at A11 and ends at A14, not at A12. E3's
+        exit is not hastened by the 105 minute gap before its first clean reading.
+        E4 is still open at the last reading.
+      value:
+        asset:
+          code: TSTA
+          type: credit_alphanum4
+          issuer: GSYNTHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
+        quote:
+          code: USDC
+          type: credit_alphanum4
+          issuer: GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+        from: 100000
+        to: 107740
+        resolution: day
+        methodologyVersion: 1.0.8-draft
+        dataSource: horizon
+        gaps: []
+        points:
+          - { ledgerSeq: 100000, ledgerClosedAt: '2026-01-01T00:00:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 100180, ledgerClosedAt: '2026-01-01T00:15:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 100360, ledgerClosedAt: '2026-01-01T00:30:00Z', band: HIGH, flags: [MANIPULATION_RATIO_LOW] }
+          - { ledgerSeq: 100540, ledgerClosedAt: '2026-01-01T00:45:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 100720, ledgerClosedAt: '2026-01-01T01:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 100900, ledgerClosedAt: '2026-01-01T01:15:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 101080, ledgerClosedAt: '2026-01-01T01:30:00Z', band: MEDIUM, flags: [THIN_DEPTH_5PCT] }
+          - { ledgerSeq: 101260, ledgerClosedAt: '2026-01-01T01:45:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 101440, ledgerClosedAt: '2026-01-01T02:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 101620, ledgerClosedAt: '2026-01-01T02:15:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 102880, ledgerClosedAt: '2026-01-01T04:00:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 103060, ledgerClosedAt: '2026-01-01T04:15:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 103240, ledgerClosedAt: '2026-01-01T04:30:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 104320, ledgerClosedAt: '2026-01-01T06:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 104500, ledgerClosedAt: '2026-01-01T06:15:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 104680, ledgerClosedAt: '2026-01-01T06:30:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 104860, ledgerClosedAt: '2026-01-01T06:45:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 105040, ledgerClosedAt: '2026-01-01T07:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 105220, ledgerClosedAt: '2026-01-01T07:15:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 106480, ledgerClosedAt: '2026-01-01T09:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 106660, ledgerClosedAt: '2026-01-01T09:15:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 106840, ledgerClosedAt: '2026-01-01T09:30:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 107020, ledgerClosedAt: '2026-01-01T09:45:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 107200, ledgerClosedAt: '2026-01-01T10:00:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 107380, ledgerClosedAt: '2026-01-01T10:15:00Z', band: CRITICAL, flags: [ZERO_DEPTH_2PCT] }
+          - { ledgerSeq: 107560, ledgerClosedAt: '2026-01-01T10:30:00Z', band: LOW, flags: [] }
+          - { ledgerSeq: 107740, ledgerClosedAt: '2026-01-01T10:45:00Z', band: LOW, flags: [] }
+        collapseRule:
+          minCleanReadings: 4
+          minCleanSpanSeconds: 3600
+          longGapSeconds: 3600
+          definition: docs/methodology/13-collapse-timeline.md
+        collapseEvents:
+          - openAtStart: true
+            ongoing: false
+            entry:
+              afterLedgerSeq: null
+              afterLedgerClosedAt: null
+              atLedgerSeq: 100000
+              atLedgerClosedAt: '2026-01-01T00:00:00Z'
+            exit:
+              afterLedgerSeq: 100540
+              afterLedgerClosedAt: '2026-01-01T00:45:00Z'
+              atLedgerSeq: 100720
+              atLedgerClosedAt: '2026-01-01T01:00:00Z'
+            exitQualifiedLedgerSeq: 101440
+            exitQualifiedLedgerClosedAt: '2026-01-01T02:00:00Z'
+            longestGapSeconds: 900
+            longGap: false
+          - openAtStart: false
+            ongoing: false
+            entry:
+              afterLedgerSeq: 101440
+              afterLedgerClosedAt: '2026-01-01T02:00:00Z'
+              atLedgerSeq: 101620
+              atLedgerClosedAt: '2026-01-01T02:15:00Z'
+            exit:
+              afterLedgerSeq: 102880
+              afterLedgerClosedAt: '2026-01-01T04:00:00Z'
+              atLedgerSeq: 104320
+              atLedgerClosedAt: '2026-01-01T06:00:00Z'
+            exitQualifiedLedgerSeq: 105040
+            exitQualifiedLedgerClosedAt: '2026-01-01T07:00:00Z'
+            longestGapSeconds: 6300
+            longGap: true
+          - openAtStart: false
+            ongoing: false
+            entry:
+              afterLedgerSeq: 105040
+              afterLedgerClosedAt: '2026-01-01T07:00:00Z'
+              atLedgerSeq: 105220
+              atLedgerClosedAt: '2026-01-01T07:15:00Z'
+            exit:
+              afterLedgerSeq: 105220
+              afterLedgerClosedAt: '2026-01-01T07:15:00Z'
+              atLedgerSeq: 106480
+              atLedgerClosedAt: '2026-01-01T09:00:00Z'
+            exitQualifiedLedgerSeq: 107200
+            exitQualifiedLedgerClosedAt: '2026-01-01T10:00:00Z'
+            longestGapSeconds: 6300
+            longGap: true
+          - openAtStart: false
+            ongoing: true
+            entry:
+              afterLedgerSeq: 107200
+              afterLedgerClosedAt: '2026-01-01T10:00:00Z'
+              atLedgerSeq: 107380
+              atLedgerClosedAt: '2026-01-01T10:15:00Z'
+            exit: null
+            exitQualifiedLedgerSeq: null
+            exitQualifiedLedgerClosedAt: null
+            longestGapSeconds: 900
+            longGap: false
+    SignalTransition:
+      summary: >-
+        signalTransition. USTRY LOW to CRITICAL on 29 November 2026, from two real
+        readings of the local store, as the stream would send it.
+      description: |
+        The readings are real: local store metrics ids 2271 and 2279, U24 and U25 of
+        `testdata/fixtures/collapse-timeline-ustry.md`. The stream did not
+        exist on 29 November 2026, so `emittedAt` is illustrative: 15 seconds after
+        `later.computedAt`, the worst the 15 second poll adds.
+      value:
+        id: tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65739398/transition
+        kind: transition
+        asset:
+          code: USTRY
+          type: credit_alphanum12
+          issuer: GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
+        dataSource: horizon
+        methodologyVersion: 1.0.8-draft
+        earlier:
+          ledgerSeq: 65739220
+          ledgerClosedAt: '2026-11-29T19:56:36Z'
+          computedAt: '2026-11-29T19:56:45.008Z'
+          band: LOW
+        later:
+          ledgerSeq: 65739398
+          ledgerClosedAt: '2026-11-29T20:11:26Z'
+          computedAt: '2026-11-29T20:11:32.291Z'
+          band: CRITICAL
+        flags: [MANIPULATION_CHEAP, THIN_DEPTH_5PCT]
+        collapseEvent: null
+        emittedAt: '2026-11-29T20:11:47.291Z'
 
     ExposureMixed:
       summary: >-
