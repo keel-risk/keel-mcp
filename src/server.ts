@@ -6,6 +6,7 @@ import { registerResources } from './resources.js';
 import { runBlendAudit } from './blend/run.js';
 import { registerAssetRisk } from './tools/asset-risk.js';
 import { registerBlendAudit, type BlendAuditRunner } from './tools/blend-audit.js';
+import { registerCollapse } from './tools/collapse.js';
 import { registerCollateral } from './tools/collateral.js';
 import { registerCompare } from './tools/compare.js';
 import { registerExposures } from './tools/exposures.js';
@@ -15,13 +16,14 @@ import { registerListAssets } from './tools/list-assets.js';
 import { registerMethodology } from './tools/methodology.js';
 import { registerStatus } from './tools/status.js';
 import { registerTradeDepth } from './tools/trade-depth.js';
+import { registerTransitions } from './tools/transitions.js';
 
 export const SERVER_NAME = 'keel';
-export const SERVER_VERSION = '0.2.0';
+export const SERVER_VERSION = '0.3.0';
 
 const INSTRUCTIONS = `Keel measures the executable liquidity behind Stellar asset prices: how much volume the SDEX order book and AMM pools can absorb at +/-2%, 5% and 10%, and the largest collateral position that liquidity can safely support.
 
-Use it to judge an asset as lending collateral (check_collateral_size), to see what Blend v2 pools hold of each asset beside Keel's capacity (get_exposures), to audit a Blend lending pool's caps against Stellar liquidity (audit_blend_pool), to size a trade (estimate_trade_depth), to screen assets (list_assets, compare_assets), and to look back at a ledger (get_asset_risk with ledger, get_risk_history).
+Use it to judge an asset as lending collateral (check_collateral_size), to see what Blend v2 pools hold of each asset beside Keel's capacity (get_exposures), to see when an asset entered and left a collapsed state (get_collapse_events), to read the band changes the public feed publishes (get_band_transitions), to audit a Blend lending pool's caps against Stellar liquidity (audit_blend_pool), to size a trade (estimate_trade_depth), to screen assets (list_assets, compare_assets), and to look back at a ledger (get_asset_risk with ledger, get_risk_history).
 
 Rules for answers built on these tools:
 - An asset is CODE:ISSUER, never a bare ticker. Resolve codes with find_asset and ask when several issuers match.
@@ -56,6 +58,8 @@ export function createKeelMcpServer(options: KeelMcpOptions = {}) {
   registerCompare(server, api);
   registerMethodology(server, api);
   registerExposures(server, api);
+  registerCollapse(server, api);
+  registerTransitions(server, api);
   registerBlendAudit(
     server,
     options.blendAudit ??

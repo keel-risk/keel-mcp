@@ -1,5 +1,6 @@
 import createClient from 'openapi-fetch';
 
+import { parseFeed, type SignalFeed, type SignalKind } from './atom.js';
 import type { components, paths } from './schema.js';
 
 /**
@@ -15,6 +16,7 @@ export type AssetRisk = Schemas['AssetRisk'];
 export type AssetSummary = Schemas['AssetSummary'];
 export type AssetListResponse = Schemas['AssetListResponse'];
 export type HistoryResponse = Schemas['HistoryResponse'];
+export type CollapseEvent = Schemas['CollapseEvent'];
 export type Health = Schemas['Health'];
 export type Methodology = Schemas['Methodology'];
 export type Flag = Schemas['Flag'];
@@ -75,6 +77,12 @@ export interface ListAssetsQuery {
 export interface DepthQuery {
   quote?: string;
   ledger?: number;
+}
+
+export interface FeedQuery {
+  /** CODE:ISSUER or XLM. */
+  asset?: string;
+  kind?: SignalKind[];
 }
 
 export interface HistoryQuery {
@@ -204,6 +212,38 @@ export function createKeelApi(options: KeelApiOptions = {}) {
     /** Blend v2 reserve exposure beside Keel's capacity, per asset. Never cached: it is a live reading. */
     exposures() {
       return call((signal) => client.GET('/exposures', { signal }));
+    },
+
+    /**
+     * The band transitions and collapse events of the last seven days, from GET /feed.atom.
+     * Atom is not JSON, so this is the one call made without openapi-fetch; it is still a
+     * GET, and an error body is still the contract's JSON Error.
+     */
+    feed(query: FeedQuery = {}) {
+      const fetchImpl = options.fetch ?? globalThis.fetch;
+      return call<SignalFeed>(async (signal) => {
+        const url = new URL(`${baseUrl}/feed.atom`);
+        if (query.asset) url.searchParams.set('asset', query.asset);
+        if (query.kind?.length) url.searchParams.set('kind', query.kind.join(','));
+        const response = await fetchImpl(url, { method: 'GET', signal, headers: { accept: 'application/atom+xml' } });
+        const text = await response.text();
+        if (!response.ok) {
+          let error: unknown = text;
+          try {
+            error = JSON.parse(text);
+          } catch {
+            // not a Keel error body; toApiError reports the status
+          }
+          return { error, response };
+        }
+        try {
+          return { data: parseFeed(text), response };
+        } catch (cause) {
+          // Returned, not thrown: call() reports a throw from here as NETWORK_ERROR. With
+          // no data, toApiError reports it as UNEXPECTED_RESPONSE and quotes this text.
+          return { error: `The feed could not be read: ${cause instanceof Error ? cause.message : String(cause)}`, response };
+        }
+      });
     },
 
     history(assetId: string, query: HistoryQuery = {}) {

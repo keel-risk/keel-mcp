@@ -77,6 +77,8 @@ data is.
 | `get_methodology` | Methodology version, every threshold, and the calibration note |
 | `audit_blend_pool` | A Blend lending pool's collateral caps and current supply set beside Keel's safe size for each asset (see below) |
 | `get_exposures` | Every Blend v2 reserve's supply and USDC value beside Keel's `C_max`, with the verdict `WITHIN`, `EXCEEDS`, `NO_EXPOSURE`, `UNKNOWN` or `EXPOSURE_UNPRICED`. Returns `GET /exposures` exactly as the API sends it; `asset` or `coverage` only filter the rows |
+| `get_collapse_events` | When an asset entered and left a collapsed (`CRITICAL`) state, as dated brackets with the rule's constants (DEC-030, `13-collapse-timeline.md`). Returns `collapseEvents` and `collapseRule` of `GET /history` exactly as the API sends them, for a ledger window or the newest 2000 readings. Needs a Keel API at contract 1.14.0 or later, and says so rather than reporting no collapse |
+| `get_band_transitions` | Every band change of the last seven days, newest first, as the public feed `GET /feed.atom` carries it (the same events `GET /stream` pushes). Each event is returned exactly as the feed's JSON content; `asset` and `kind` are passed to the API |
 
 **Resources:** `keel://methodology` (JSON) and `keel://report/blend-february-2026`, the open
 backtest report on the February 2026 Blend incident.
