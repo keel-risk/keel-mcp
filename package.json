@@ -51,7 +51,8 @@
     "sync:contract": "node scripts/sync-contract.mjs && npm run generate:api",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "audit:blend": "tsx scripts/audit-blend.ts"
+    "audit:blend": "tsx scripts/audit-blend.ts",
+    "record:session": "tsx scripts/record-session.ts"
   },
   "dependencies": {
     "@blend-capital/blend-sdk": "^3.3.1",

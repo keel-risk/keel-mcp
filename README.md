@@ -178,6 +178,18 @@ the contract in [keel-backend](https://github.com/keel-risk/keel-backend). Refre
 copied contract's version differs from `keel.contractVersion` in `package.json`, so drift is
 visible rather than silent.
 
+## Recording a session
+
+`npm run record:session -- --out DIR` runs the built server over stdio, as an agent does, with
+`KEEL_API_URL` pointed at a recording proxy that forwards to the public API and keeps every body
+it relays. It calls `get_exposures`, `get_collapse_events` and `get_band_transitions`, and checks
+each tool's figures against the bytes of the response that tool read, by SHA-256. `--server
+"npx -y @keel-official/mcp@0.3.0"` runs the published package instead of `dist/`; `--asset`,
+`--from` and `--to` choose the collapse window. It writes the JSON-RPC session, every API body,
+every tool result and a `REPORT.md`, and exits 1 if any figure differs or any call fails. The
+JSON endpoints are indented by the API, so a JSON member is compared in that layout; see the
+header of `scripts/record-session.ts`.
+
 ## Releasing
 
 Releases run in GitHub Actions (`.github/workflows/publish.yml`), which publishes the npm
