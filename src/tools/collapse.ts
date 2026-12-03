@@ -55,8 +55,10 @@ export function registerCollapse(server: McpServer, api: KeelApi) {
       // The points are not needed, but the window the events are tested against is the one
       // the request names, or the range of the rows returned when it names none. So a
       // windowed call asks for one point, and a windowless one for the API's default 2000.
-      // Not its maximum of 5000: on 3 December 2026 that took 41 s on production against
-      // 0.6 s for 2000, past this client's 15 s timeout.
+      // Not its maximum of 5000, which is 2.9 MB uncompressed for USTRY and buys no events
+      // the dashboard's 2000 does not. One request for 5000 took 41.6 s on production at
+      // 07:26 UTC on 3 December 2026; four repeats three hours later took 1.4 to 4.3 s at
+      // 2000, 3000 and 5000, so it was an outlier rather than the endpoint's speed.
       const windowed = args.from !== undefined;
       const { data, provenance } = await api.history(id, {
         quote: args.quote,
