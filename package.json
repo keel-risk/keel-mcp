@@ -1,7 +1,7 @@
 {
   "name": "@keel-official/mcp",
   "mcpName": "io.github.Keel-Official/keel-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Model Context Protocol server for Keel, the liquidity risk engine for Stellar. Read-only.",
   "type": "module",
   "license": "MIT",
@@ -9,10 +9,10 @@
   "homepage": "https://keels.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keel-Official/keel-mcp.git"
+    "url": "git+https://github.com/keel-risk/keel-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/Keel-Official/keel-mcp/issues"
+    "url": "https://github.com/keel-risk/keel-mcp/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -39,7 +39,7 @@
     "keel"
   ],
   "keel": {
-    "contractVersion": "1.13.0"
+    "contractVersion": "1.15.1"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs",
@@ -51,7 +51,8 @@
     "sync:contract": "node scripts/sync-contract.mjs && npm run generate:api",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "audit:blend": "tsx scripts/audit-blend.ts"
+    "audit:blend": "tsx scripts/audit-blend.ts",
+    "record:session": "tsx scripts/record-session.ts"
   },
   "dependencies": {
     "@blend-capital/blend-sdk": "^3.3.1",

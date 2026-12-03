@@ -5,6 +5,13 @@
 # the OIDC token of a workflow running in a repository owned by <owner>. That
 # needs no OAuth app approval from the Keel-Official org and no personal login.
 #
+# The repository moved to keel-risk on 1 December 2026, and the OIDC token of a
+# keel-risk workflow cannot publish under io.github.Keel-Official. So the two
+# registry steps run only when the repository owner is Keel-Official, and are
+# skipped with a notice otherwise. npm is unaffected. The name stays
+# io.github.Keel-Official/keel-mcp until the owner decides between renaming it
+# and publishing from a Keel-Official repository; the registry has never held it.
+#
 # Triggers
 #   push a tag vX.Y.Z   the normal release: tag must equal package.json version
 #   Run workflow        manual rerun; publishes whatever is not published yet
@@ -83,7 +90,12 @@ jobs:
           # prepublishOnly already ran above; --ignore-scripts avoids a second run.
           npm publish --provenance --access public --ignore-scripts
 
+      - name: MCP Registry needs a Keel-Official repository
+        if: github.repository_owner != 'Keel-Official'
+        run: echo "::notice::skipped the MCP Registry, ${{ steps.pkg.outputs.server }} can only be published from a Keel-Official repository"
+
       - name: Install mcp-publisher
+        if: github.repository_owner == 'Keel-Official'
         env:
           MCP_PUBLISHER_VERSION: v1.8.1
         run: |
@@ -92,6 +104,7 @@ jobs:
           ./mcp-publisher --help >/dev/null
 
       - name: Publish to the MCP Registry
+        if: github.repository_owner == 'Keel-Official'
         env:
           SERVER: ${{ steps.pkg.outputs.server }}
           VERSION: ${{ steps.pkg.outputs.version }}

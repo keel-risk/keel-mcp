@@ -1,0 +1,946 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:api.keels.app,2026:feed</id>
+  <title>Keel band transitions and collapse events</title>
+  <updated>2026-12-03T01:34:55Z</updated>
+  <link rel="self" href="https://api.keels.app/v1/feed.atom"></link>
+  <author>
+    <name>Keel</name>
+  </author>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65795114/transition</id>
+    <title>AQUA HIGH to MEDIUM</title>
+    <updated>2026-12-03T01:34:55Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65795114/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65794934,&#34;ledgerClosedAt&#34;:&#34;2026-12-03T01:19:48Z&#34;,&#34;computedAt&#34;:&#34;2026-12-03T01:19:55.985193Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65795114,&#34;ledgerClosedAt&#34;:&#34;2026-12-03T01:34:48Z&#34;,&#34;computedAt&#34;:&#34;2026-12-03T01:34:55.659345Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:SWTHRT:GAFLLIM32XXHOVKRDTMI7SKLR6XHRDOSJXMA3ZBBF3X7L4JTCEXQUDDZ/horizon/1.0.8-draft/65794585/transition</id>
+    <title>SWTHRT MEDIUM to HIGH</title>
+    <updated>2026-12-03T00:50:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/SWTHRT:GAFLLIM32XXHOVKRDTMI7SKLR6XHRDOSJXMA3ZBBF3X7L4JTCEXQUDDZ/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:SWTHRT:GAFLLIM32XXHOVKRDTMI7SKLR6XHRDOSJXMA3ZBBF3X7L4JTCEXQUDDZ/horizon/1.0.8-draft/65794585/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;SWTHRT&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GAFLLIM32XXHOVKRDTMI7SKLR6XHRDOSJXMA3ZBBF3X7L4JTCEXQUDDZ&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65794405,&#34;ledgerClosedAt&#34;:&#34;2026-12-03T00:35:42Z&#34;,&#34;computedAt&#34;:&#34;2026-12-03T00:35:46.042357Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65794585,&#34;ledgerClosedAt&#34;:&#34;2026-12-03T00:50:42Z&#34;,&#34;computedAt&#34;:&#34;2026-12-03T00:50:46.521749Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65794035/transition</id>
+    <title>AQUA MEDIUM to HIGH</title>
+    <updated>2026-12-03T00:05:01Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65794035/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65793855,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T23:49:52Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T23:49:55.509636Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65794035,&#34;ledgerClosedAt&#34;:&#34;2026-12-03T00:04:52Z&#34;,&#34;computedAt&#34;:&#34;2026-12-03T00:05:01.422558Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;MANIPULATION_RATIO_LOW&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:SBB:GCJJT5KK5AHQOZ2P33AO2G36KJVTHSACOR3I7U4UISKDC6TMZ2BIRFSD/horizon/1.0.8-draft/65793863/transition</id>
+    <title>SBB MEDIUM to HIGH</title>
+    <updated>2026-12-02T23:50:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/SBB:GCJJT5KK5AHQOZ2P33AO2G36KJVTHSACOR3I7U4UISKDC6TMZ2BIRFSD/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:SBB:GCJJT5KK5AHQOZ2P33AO2G36KJVTHSACOR3I7U4UISKDC6TMZ2BIRFSD/horizon/1.0.8-draft/65793863/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;SBB&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GCJJT5KK5AHQOZ2P33AO2G36KJVTHSACOR3I7U4UISKDC6TMZ2BIRFSD&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65793683,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T23:35:32Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T23:35:37.705308Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65793863,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T23:50:32Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T23:50:38.691302Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:REAL8:GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD/horizon/1.0.8-draft/65793863/transition</id>
+    <title>REAL8 MEDIUM to HIGH</title>
+    <updated>2026-12-02T23:50:36Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/REAL8:GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:REAL8:GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD/horizon/1.0.8-draft/65793863/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;REAL8&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65793682,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T23:35:27Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T23:35:35.730763Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65793863,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T23:50:32Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T23:50:36.658486Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:Fucupcakes:GAYLMXU2ACEUZCHCFZM4OAIUJCJTU6QZBWUTVRGOB5JHLWKNVGNP2P6B/horizon/1.0.8-draft/65793138/transition</id>
+    <title>Fucupcakes MEDIUM to HIGH</title>
+    <updated>2026-12-02T22:50:09Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/Fucupcakes:GAYLMXU2ACEUZCHCFZM4OAIUJCJTU6QZBWUTVRGOB5JHLWKNVGNP2P6B/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:Fucupcakes:GAYLMXU2ACEUZCHCFZM4OAIUJCJTU6QZBWUTVRGOB5JHLWKNVGNP2P6B/horizon/1.0.8-draft/65793138/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;Fucupcakes&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GAYLMXU2ACEUZCHCFZM4OAIUJCJTU6QZBWUTVRGOB5JHLWKNVGNP2P6B&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65792957,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T22:35:02Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T22:35:09.934362Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65793138,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T22:50:07Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T22:50:09.852419Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BASH:GBQ42A3K32ZFOKGB3JJCDXJW7LNAS3GEPQM7J43KYCR7OKVIUON7D65N/horizon/1.0.8-draft/65791750/transition</id>
+    <title>BASH MEDIUM to HIGH</title>
+    <updated>2026-12-02T20:54:33Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BASH:GBQ42A3K32ZFOKGB3JJCDXJW7LNAS3GEPQM7J43KYCR7OKVIUON7D65N/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BASH:GBQ42A3K32ZFOKGB3JJCDXJW7LNAS3GEPQM7J43KYCR7OKVIUON7D65N/horizon/1.0.8-draft/65791750/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BASH&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBQ42A3K32ZFOKGB3JJCDXJW7LNAS3GEPQM7J43KYCR7OKVIUON7D65N&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65791570,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T20:39:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T20:39:32.942287Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791750,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T20:54:27Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T20:54:33.026201Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791402/transition</id>
+    <title>USTRY CRITICAL to HIGH</title>
+    <updated>2026-12-02T20:25:32Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791402/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65791222,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T20:10:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T20:10:33.087714Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791402,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T20:25:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T20:25:32.539094Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791222/transition</id>
+    <title>USTRY HIGH to CRITICAL</title>
+    <updated>2026-12-02T20:10:33Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791222/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65791042,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:55:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:55:32.372026Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791222,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T20:10:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T20:10:33.087714Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;MANIPULATION_RATIO_LOW&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65791041/transition</id>
+    <title>USDM HIGH to MEDIUM</title>
+    <updated>2026-12-02T19:55:28Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65791041/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65790861,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:40:21Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:40:28.330098Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791041,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:55:21Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:55:28.271639Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65791030/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T19:54:35Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65791030/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65790851,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:39:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:39:34.959753Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791030,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:54:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:54:35.120674Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AIXDOGEX:GDQ3MN2EOI46K5CM5I3IONKRMPC2KVEAI5ZIWZ4F4RUJC4IJNHPBJUJL/horizon/1.0.8-draft/65791030/transition</id>
+    <title>AIXDOGEX MEDIUM to HIGH</title>
+    <updated>2026-12-02T19:54:29Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AIXDOGEX:GDQ3MN2EOI46K5CM5I3IONKRMPC2KVEAI5ZIWZ4F4RUJC4IJNHPBJUJL/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AIXDOGEX:GDQ3MN2EOI46K5CM5I3IONKRMPC2KVEAI5ZIWZ4F4RUJC4IJNHPBJUJL/horizon/1.0.8-draft/65791030/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AIXDOGEX&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GDQ3MN2EOI46K5CM5I3IONKRMPC2KVEAI5ZIWZ4F4RUJC4IJNHPBJUJL&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65790849,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:39:21Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:39:29.211075Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65791030,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:54:26Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:54:29.411177Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;NO_GENUINE_TRADE_30D&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;NO_GENUINE_TRADE_7D&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65790851/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T19:39:34Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65790851/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65790671,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:24:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:24:35.131636Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65790851,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T19:39:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T19:39:34.959753Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65790321/transition</id>
+    <title>USDM MEDIUM to HIGH</title>
+    <updated>2026-12-02T18:55:27Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65790321/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65790155,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T18:41:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T18:41:38.478191Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65790321,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T18:55:21Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T18:55:27.601357Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65789893/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T18:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65789893/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65789713,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T18:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T18:04:46.246376Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65789893,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T18:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T18:19:46.073193Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65789713/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T18:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65789713/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65789533,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T17:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T17:49:46.431763Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65789713,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T18:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T18:04:46.246376Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65787013/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T14:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65787013/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65786833,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T14:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T14:04:46.004348Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65787013,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T14:19:40Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T14:19:46.178092Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786833/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T14:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786833/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65786653,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T13:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T13:49:46.131086Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65786833,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T14:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T14:04:46.004348Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786653/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T13:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786653/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65786473,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T13:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T13:34:46.024313Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65786653,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T13:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T13:49:46.131086Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786293/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T13:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65786293/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65786113,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T13:04:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T13:04:45.967276Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65786293,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T13:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T13:19:46.567721Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785753/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T12:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785753/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65785573,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T12:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T12:19:46.153868Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65785753,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T12:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T12:34:46.385854Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785573/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T12:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785573/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65785393,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T12:04:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T12:04:46.156931Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65785573,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T12:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T12:19:46.153868Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785033/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T11:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65785033/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65784853,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T11:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T11:19:45.998509Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65785033,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T11:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T11:34:46.341011Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65783773/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T09:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65783773/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65783593,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T09:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T09:34:46.030137Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65783773,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T09:49:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T09:49:45.770083Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65783233/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T09:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65783233/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65783053,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T08:49:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T08:49:45.789172Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65783233,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T09:04:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T09:04:46.007285Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782873/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T08:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782873/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65782693,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T08:19:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T08:19:45.993835Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65782873,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T08:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T08:34:45.738808Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782513/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T08:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782513/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65782333,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T07:49:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T07:49:45.947806Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65782513,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T08:04:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T08:04:46.056041Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782333/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T07:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65782333/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65782153,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T07:34:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T07:34:46.189784Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65782333,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T07:49:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T07:49:45.947806Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65780893/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-02T05:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65780893/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65780714,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T05:34:43Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T05:34:46.144947Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65780893,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T05:49:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T05:49:45.799005Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65779993/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-02T04:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65779993/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65779814,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T04:19:43Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T04:19:46.283455Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65779993,&#34;ledgerClosedAt&#34;:&#34;2026-12-02T04:34:38Z&#34;,&#34;computedAt&#34;:&#34;2026-12-02T04:34:45.767253Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65776033/transition</id>
+    <title>AQUA HIGH to MEDIUM</title>
+    <updated>2026-12-01T23:04:41Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65776033/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65775853,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T22:49:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T22:49:42.12623Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65776033,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T23:04:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T23:04:41.956374Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65775853/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-01T22:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65775853/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65775674,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T22:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T22:34:45.948376Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65775853,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T22:49:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T22:49:45.924702Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65772973/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-01T18:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65772973/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65772794,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T18:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T18:34:45.641811Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65772973,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T18:49:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T18:49:45.728916Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65772794/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-01T18:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65772794/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65772613,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T18:19:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T18:19:45.567869Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65772794,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T18:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T18:34:45.641811Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65770645/transition</id>
+    <title>USTRY CRITICAL to HIGH</title>
+    <updated>2026-12-01T15:35:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65770645/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65770465,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T15:20:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T15:20:43.722049Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65770645,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T15:35:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T15:35:42.05561Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769745/transition</id>
+    <title>USTRY HIGH to CRITICAL</title>
+    <updated>2026-12-01T14:20:41Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769745/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65769565,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T14:05:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T14:05:40.963666Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65769745,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T14:20:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T14:20:41.97655Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;MANIPULATION_RATIO_LOW&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769565/transition</id>
+    <title>USTRY CRITICAL to HIGH</title>
+    <updated>2026-12-01T14:05:40Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769565/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65769385,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T13:50:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T13:50:42.059285Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65769565,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T14:05:35Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T14:05:40.963666Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65769024/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-12-01T13:20:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65769024/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65768845,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T13:05:34Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T13:05:38.638552Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65769024,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T13:20:29Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T13:20:38.977329Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65767405/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-12-01T11:05:37Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65767405/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65767225,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T10:50:34Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T10:50:38.928914Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65767405,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T11:05:34Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T11:05:37.970309Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65766505/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-12-01T09:50:37Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65766505/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65766325,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T09:35:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T09:35:38.223199Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65766505,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T09:50:34Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T09:50:37.809386Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65766325/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-12-01T09:35:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65766325/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65766144,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T09:20:28Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T09:20:37.039041Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65766325,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T09:35:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T09:35:38.223199Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65765785/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-12-01T08:50:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65765785/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65765605,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T08:35:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T08:35:38.811547Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65765785,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T08:50:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T08:50:38.934942Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65765245/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-12-01T08:05:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65765245/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65765065,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T07:50:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T07:50:39.851712Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65765245,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T08:05:33Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T08:05:38.717599Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761815/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-01T03:19:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761815/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65761635,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T03:04:42Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T03:04:45.960031Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761815,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T03:19:42Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T03:19:45.546591Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761455/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-12-01T02:49:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761455/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65761275,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:34:45.360809Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761455,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:49:45.741177Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65761285/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-12-01T02:35:37Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65761285/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65761105,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:20:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:20:37.37946Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761285,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:35:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:35:37.060719Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761275/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-12-01T02:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65761275/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65761095,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:19:45.485804Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761275,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:34:45.360809Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65761274/transition</id>
+    <title>AQUA MEDIUM to HIGH</title>
+    <updated>2026-12-01T02:34:41Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65761274/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65761094,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:19:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:19:41.788961Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761274,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:34:36Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:34:41.750335Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;MANIPULATION_RATIO_LOW&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65761105/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-12-01T02:20:37Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65761105/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65760925,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:05:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:05:38.236122Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65761105,&#34;ledgerClosedAt&#34;:&#34;2026-12-01T02:20:31Z&#34;,&#34;computedAt&#34;:&#34;2026-12-01T02:20:37.37946Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65758226/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-11-30T22:20:39Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65758226/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65758045,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T22:05:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T22:05:37.889206Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65758226,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T22:20:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T22:20:39.283971Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65757866/transition</id>
+    <title>USTRY HIGH to CRITICAL</title>
+    <updated>2026-11-30T21:50:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65757866/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USTRY&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65757686,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T21:35:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T21:35:42.094813Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65757866,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T21:50:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T21:50:42.132022Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;MANIPULATION_RATIO_LOW&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65757506/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-11-30T21:20:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65757506/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65757326,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T21:05:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T21:05:39.682978Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65757506,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T21:20:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T21:20:38.616385Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65747236/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-30T07:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65747236/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65747056,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T06:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T06:49:46.015369Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65747236,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T07:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T07:04:46.016032Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746876/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-30T06:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746876/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65746696,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T06:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T06:19:46.341251Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65746876,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T06:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T06:34:46.445164Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746516/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-30T06:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746516/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65746336,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T05:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T05:49:46.178487Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65746516,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T06:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T06:04:46.550701Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746156/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-30T05:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65746156/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65745976,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T05:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T05:19:45.783705Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65746156,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T05:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T05:34:46.119943Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65745976/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-30T05:19:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65745976/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65745796,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T05:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T05:04:45.748019Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65745976,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T05:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T05:19:45.783705Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65745256/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-30T04:19:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65745256/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65745076,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T04:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T04:04:45.908715Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65745256,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T04:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T04:19:45.73693Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65744716/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-30T03:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65744716/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65744536,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T03:19:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T03:19:45.776096Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65744716,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T03:34:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T03:34:45.934014Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65744007/transition</id>
+    <title>USDM HIGH to MEDIUM</title>
+    <updated>2026-11-30T02:35:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65744007/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65743827,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T02:20:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T02:20:39.488496Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65744007,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T02:35:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T02:35:38.924924Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743995/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-30T02:34:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743995/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65743816,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T02:19:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T02:19:45.801945Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65743995,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T02:34:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T02:34:45.869946Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743636/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-30T02:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743636/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65743456,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T01:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T01:49:46.834986Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65743636,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T02:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T02:04:46.388555Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65743467/transition</id>
+    <title>USDM MEDIUM to HIGH</title>
+    <updated>2026-11-30T01:50:39Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65743467/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65743286,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T01:35:30Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T01:35:37.858325Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65743467,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T01:50:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T01:50:39.693913Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743456/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-30T01:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65743456/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65743276,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T01:34:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T01:34:45.646333Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65743456,&#34;ledgerClosedAt&#34;:&#34;2026-11-30T01:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-30T01:49:46.834986Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65740036/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-29T21:04:47Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65740036/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65739857,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:49:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:49:47.510733Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65740036,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T21:04:37Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T21:04:47.778021Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739857/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-29T20:49:47Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739857/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65739677,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:34:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:34:48.056744Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65739857,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:49:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:49:47.510733Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739497/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-29T20:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739497/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65739317,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:04:45.957373Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65739497,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:19:46.16787Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739317/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-29T20:04:45Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65739317/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65739137,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T19:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T19:49:45.90153Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65739317,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T20:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T20:04:45.957373Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65738957/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-29T19:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65738957/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65738777,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T19:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T19:19:46.074616Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65738957,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T19:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T19:34:46.047422Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65738237/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-29T18:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65738237/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65738057,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T18:19:38Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T18:19:46.164135Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65738237,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T18:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T18:34:46.149805Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65735537/transition</id>
+    <title>AQUA HIGH to MEDIUM</title>
+    <updated>2026-11-29T14:49:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65735537/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65735357,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T14:34:38Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T14:34:42.210202Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65735537,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T14:49:38Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T14:49:42.165783Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65733557/transition</id>
+    <title>AQUA MEDIUM to HIGH</title>
+    <updated>2026-11-29T12:04:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65733557/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65733377,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T11:49:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T11:49:42.076403Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65733557,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T12:04:37Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T12:04:42.206439Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;MANIPULATION_RATIO_LOW&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65733377/transition</id>
+    <title>AQUA HIGH to MEDIUM</title>
+    <updated>2026-11-29T11:49:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65733377/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65733197,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T11:34:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T11:34:42.383596Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65733377,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T11:49:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T11:49:42.076403Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65733029/transition</id>
+    <title>USDM HIGH to MEDIUM</title>
+    <updated>2026-11-29T11:20:41Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65733029/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65732849,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T11:05:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T11:05:39.634486Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65733029,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T11:20:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T11:20:41.16704Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65729609/transition</id>
+    <title>USDM MEDIUM to HIGH</title>
+    <updated>2026-11-29T06:35:39Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65729609/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65729429,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T06:20:33Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T06:20:39.143302Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65729609,&#34;ledgerClosedAt&#34;:&#34;2026-11-29T06:35:33Z&#34;,&#34;computedAt&#34;:&#34;2026-11-29T06:35:39.408626Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65718441/transition</id>
+    <title>EURC MEDIUM to LOW</title>
+    <updated>2026-11-28T15:04:54Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65718441/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;EURC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65718261,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T14:49:49Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T14:49:54.332121Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65718441,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T15:04:49Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T15:04:54.287633Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;flags&#34;:[],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65718261/transition</id>
+    <title>EURC LOW to MEDIUM</title>
+    <updated>2026-11-28T14:49:54Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65718261/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;EURC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65718081,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T14:34:48Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T14:34:55.651611Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65718261,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T14:49:49Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T14:49:54.332121Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65709440/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-28T02:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65709440/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65709260,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T02:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T02:19:46.390396Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65709440,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T02:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T02:34:46.339248Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65708731/transition</id>
+    <title>USDM CRITICAL to MEDIUM</title>
+    <updated>2026-11-28T01:35:39Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65708731/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65708551,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T01:20:34Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T01:20:38.943298Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65708731,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T01:35:34Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T01:35:39.619288Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65708540/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-28T01:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65708540/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65708360,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T01:04:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T01:04:46.655622Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65708540,&#34;ledgerClosedAt&#34;:&#34;2026-11-28T01:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-28T01:19:46.306378Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65702598/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T17:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65702598/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65702421,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T16:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T16:49:46.284752Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65702598,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T17:04:26Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T17:04:46.28957Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/horizon/1.0.8-draft/65702434/transition</id>
+    <title>XLMFISHz CRITICAL to HIGH</title>
+    <updated>2026-11-27T16:50:49Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/horizon/1.0.8-draft/65702434/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;XLMFISHz&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65702254,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T16:35:46Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T16:35:51.279061Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65702434,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T16:50:46Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T16:50:49.679353Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65702421/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T16:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65702421/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65702241,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T16:34:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T16:34:46.638687Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65702421,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T16:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T16:49:46.284752Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65701700/transition</id>
+    <title>AQUA MEDIUM to HIGH</title>
+    <updated>2026-11-27T15:49:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65701700/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65701520,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T15:34:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T15:34:42.460987Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65701700,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T15:49:35Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T15:49:42.40679Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;MANIPULATION_RATIO_LOW&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65700983/transition</id>
+    <title>GOLD HIGH to CRITICAL</title>
+    <updated>2026-11-27T14:49:59Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65700983/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;GOLD&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65700804,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T14:34:55Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T14:34:59.662524Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65700983,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T14:49:50Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T14:49:59.552038Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65700981/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T14:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65700981/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65700801,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T14:34:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T14:34:46.426715Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65700981,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T14:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T14:49:46.291507Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;MANIPULATION_RATIO_LOW&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65700081/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T13:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65700081/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65699901,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T13:19:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T13:19:46.430242Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65700081,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T13:34:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T13:34:46.276612Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699541/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T12:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699541/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65699361,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:34:46.539813Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65699541,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:49:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:49:46.31586Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699361/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T12:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699361/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65699181,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:19:46.591781Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65699361,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:34:46.539813Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699181/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T12:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65699181/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65699001,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:04:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:04:46.595533Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65699181,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T12:19:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T12:19:46.591781Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65698821/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T11:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65698821/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65698641,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T11:34:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T11:34:46.405575Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65698821,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T11:49:39Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T11:49:46.259149Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65698463/transition</id>
+    <title>EURC MEDIUM to LOW</title>
+    <updated>2026-11-27T11:19:54Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65698463/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;EURC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65698283,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T11:04:48Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T11:04:54.133293Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65698463,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T11:19:49Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T11:19:54.062402Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;flags&#34;:[],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65698283/transition</id>
+    <title>EURC LOW to MEDIUM</title>
+    <updated>2026-11-27T11:04:54Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65698283/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;EURC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65698103,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T10:49:48Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T10:49:54.207071Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65698283,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T11:04:48Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T11:04:54.133293Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65697202/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T09:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65697202/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65697022,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T09:19:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T09:19:46.296619Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65697202,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T09:34:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T09:34:46.429195Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65696132/transition</id>
+    <title>USDM MEDIUM to CRITICAL</title>
+    <updated>2026-11-27T08:05:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65696132/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65695952,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:50:32Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:50:39.433218Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65696132,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T08:05:32Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T08:05:38.069252Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65696122/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T08:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65696122/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65695942,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:49:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:49:46.463867Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65696122,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T08:04:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T08:04:46.178948Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695942/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T07:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695942/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65695762,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:34:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:34:46.117565Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65695942,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:49:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:49:46.463867Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695582/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T07:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695582/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65695402,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:04:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:04:46.364061Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65695582,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T07:19:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T07:19:46.326577Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695042/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T06:34:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65695042/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65694862,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T06:19:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T06:19:46.249822Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65695042,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T06:34:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T06:34:46.283668Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65693792/transition</id>
+    <title>USDM HIGH to MEDIUM</title>
+    <updated>2026-11-27T04:50:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65693792/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65693612,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T04:35:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T04:35:38.765744Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65693792,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T04:50:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T04:50:38.836278Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65693072/transition</id>
+    <title>USDM MEDIUM to HIGH</title>
+    <updated>2026-11-27T03:50:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65693072/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65692893,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T03:35:36Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T03:35:39.02477Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65693072,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T03:50:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T03:50:38.657482Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692702/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T03:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692702/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65692522,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T03:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T03:04:46.196854Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65692702,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T03:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T03:19:46.27066Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692522/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T03:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692522/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65692342,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T02:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T02:49:46.300237Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65692522,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T03:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T03:04:46.196854Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692342/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-27T02:49:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65692342/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65692162,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T02:34:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T02:34:46.405283Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65692342,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T02:49:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T02:49:46.300237Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65691982/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-27T02:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65691982/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65691802,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T02:04:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T02:04:46.214154Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65691982,&#34;ledgerClosedAt&#34;:&#34;2026-11-27T02:19:40Z&#34;,&#34;computedAt&#34;:&#34;2026-11-27T02:19:46.511153Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65686405/transition</id>
+    <title>GOLD CRITICAL to HIGH</title>
+    <updated>2026-11-26T18:34:59Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65686405/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;GOLD&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65686225,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T18:19:53Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T18:19:59.545231Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65686405,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T18:34:53Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T18:34:59.375142Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/horizon/1.0.8-draft/65686055/transition</id>
+    <title>XLMFISHz HIGH to CRITICAL</title>
+    <updated>2026-11-26T18:05:49Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:XLMFISHz:GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ/horizon/1.0.8-draft/65686055/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;XLMFISHz&#34;,&#34;type&#34;:&#34;credit_alphanum12&#34;,&#34;issuer&#34;:&#34;GBLLGU7TWV4QKUKNQ7IAXC7VA55PLBY7LZSAKUQW2WBLUVHI3475SLGZ&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65685875,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T17:50:43Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T17:50:51.58933Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65686055,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T18:05:43Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T18:05:49.862449Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65684422/transition</id>
+    <title>AQUA HIGH to MEDIUM</title>
+    <updated>2026-11-26T15:49:42Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65684422/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;AQUA&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65684242,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:34:38Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:34:42.660434Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65684422,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:49:38Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:49:42.36215Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65684065/transition</id>
+    <title>GOLD HIGH to CRITICAL</title>
+    <updated>2026-11-26T15:19:59Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:GOLD:GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU/horizon/1.0.8-draft/65684065/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;GOLD&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65683885,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:04:52Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:04:59.371605Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65684065,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:19:52Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:19:59.339523Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;MANIPULATION_CHEAP&#34;,&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65684063/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-26T15:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65684063/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65683882,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:04:37Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:04:46.279484Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65684063,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:19:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:19:46.233128Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65683893/transition</id>
+    <title>USDM HIGH to MEDIUM</title>
+    <updated>2026-11-26T15:05:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65683893/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65683713,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T14:50:32Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T14:50:38.845393Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65683893,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:05:32Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:05:38.368203Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65683882/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-26T15:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65683882/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65683703,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T14:49:42Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T14:49:46.306275Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65683882,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T15:04:37Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T15:04:46.279484Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65682633/transition</id>
+    <title>USDM MEDIUM to HIGH</title>
+    <updated>2026-11-26T13:20:38Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65682633/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;USDM&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65682453,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T13:05:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T13:05:38.607051Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65682633,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T13:20:31Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T13:20:38.584464Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;PRICE_SOURCE_CONFLICT&#34;,&#34;SPREAD_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65681183/transition</id>
+    <title>BTC CRITICAL to HIGH</title>
+    <updated>2026-11-26T11:19:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65681183/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65681003,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T11:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T11:04:46.426924Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65681183,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T11:19:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T11:19:46.677444Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;flags&#34;:[&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65681003/transition</id>
+    <title>BTC HIGH to CRITICAL</title>
+    <updated>2026-11-26T11:04:46Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM/horizon/1.0.8-draft/65681003/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;BTC&#34;,&#34;type&#34;:&#34;credit_alphanum4&#34;,&#34;issuer&#34;:&#34;GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM&#34;},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65680823,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T10:49:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T10:49:46.389657Z&#34;,&#34;band&#34;:&#34;HIGH&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65681003,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T11:04:41Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T11:04:46.426924Z&#34;,&#34;band&#34;:&#34;CRITICAL&#34;},&#34;flags&#34;:[&#34;ZERO_DEPTH_2PCT&#34;,&#34;MANIPULATION_CHEAP&#34;,&#34;HOLDER_CONCENTRATION_EXTREME&#34;,&#34;THIN_DEPTH_5PCT&#34;,&#34;HOLDER_CONCENTRATION_HIGH&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65679576/transition</id>
+    <title>XLM MEDIUM to LOW</title>
+    <updated>2026-11-26T09:05:49Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/XLM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65679576/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;XLM&#34;,&#34;type&#34;:&#34;native&#34;,&#34;issuer&#34;:null},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65679396,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T08:50:45Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T08:50:48.757836Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65679576,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T09:05:45Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T09:05:49.073852Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;flags&#34;:[],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+  <entry>
+    <id>tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65679396/transition</id>
+    <title>XLM LOW to MEDIUM</title>
+    <updated>2026-11-26T08:50:48Z</updated>
+    <link rel="related" href="https://api.keels.app/v1/asset/XLM/history"></link>
+    <category term="transition"></category>
+    <content type="application/json">{&#34;id&#34;:&#34;tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65679396/transition&#34;,&#34;kind&#34;:&#34;transition&#34;,&#34;asset&#34;:{&#34;code&#34;:&#34;XLM&#34;,&#34;type&#34;:&#34;native&#34;,&#34;issuer&#34;:null},&#34;dataSource&#34;:&#34;horizon&#34;,&#34;methodologyVersion&#34;:&#34;1.0.8-draft&#34;,&#34;earlier&#34;:{&#34;ledgerSeq&#34;:65679216,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T08:35:45Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T08:35:49.000477Z&#34;,&#34;band&#34;:&#34;LOW&#34;},&#34;later&#34;:{&#34;ledgerSeq&#34;:65679396,&#34;ledgerClosedAt&#34;:&#34;2026-11-26T08:50:45Z&#34;,&#34;computedAt&#34;:&#34;2026-11-26T08:50:48.757836Z&#34;,&#34;band&#34;:&#34;MEDIUM&#34;},&#34;flags&#34;:[&#34;THIN_DEPTH_5PCT&#34;],&#34;collapseEvent&#34;:null}</content>
+  </entry>
+</feed>

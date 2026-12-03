@@ -1,0 +1,80 @@
+{
+  "asset": {
+    "code": "USTRY",
+    "type": "credit_alphanum12",
+    "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  "quote": {
+    "code": "USDC",
+    "type": "credit_alphanum4",
+    "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+  },
+  "from": 65734606,
+  "to": 65769386,
+  "resolution": "day",
+  "methodologyVersion": "1.0.8-draft",
+  "dataSource": "horizon",
+  "gaps": [],
+  "points": [
+    {
+      "ledgerSeq": 65734606,
+      "ledgerClosedAt": "2026-11-29T13:32:02Z",
+      "midPrice": "1.0819819999989999",
+      "depth2PctBuySide": "263631.3956215630851047547069049631",
+      "depth5PctBuySide": "263824.7014814543914812791390351386",
+      "depth10PctBuySide": "263825.1020094513689595588444574021",
+      "manipulationCost50Pct": "263824.27617476156973407037871",
+      "maxSafeCollateral": "65956.0690436903924335175946775",
+      "band": "LOW",
+      "flags": []
+    }
+  ],
+  "collapseRule": {
+    "minCleanReadings": 4,
+    "minCleanSpanSeconds": 3600,
+    "longGapSeconds": 3600,
+    "definition": "docs/methodology/13-collapse-timeline.md"
+  },
+  "collapseEvents": [
+    {
+      "openAtStart": false,
+      "ongoing": false,
+      "entry": {
+        "afterLedgerSeq": 65739220,
+        "afterLedgerClosedAt": "2026-11-29T19:56:36Z",
+        "atLedgerSeq": 65739398,
+        "atLedgerClosedAt": "2026-11-29T20:11:26Z"
+      },
+      "exit": {
+        "afterLedgerSeq": 65739398,
+        "afterLedgerClosedAt": "2026-11-29T20:11:26Z",
+        "atLedgerSeq": 65739578,
+        "atLedgerClosedAt": "2026-11-29T20:26:26Z"
+      },
+      "exitQualifiedLedgerSeq": 65740298,
+      "exitQualifiedLedgerClosedAt": "2026-11-29T21:26:27Z",
+      "longestGapSeconds": 900,
+      "longGap": false
+    },
+    {
+      "openAtStart": false,
+      "ongoing": false,
+      "entry": {
+        "afterLedgerSeq": 65757011,
+        "afterLedgerClosedAt": "2026-11-30T20:39:20Z",
+        "atLedgerSeq": 65761657,
+        "atLedgerClosedAt": "2026-12-01T03:06:32Z"
+      },
+      "exit": {
+        "afterLedgerSeq": 65769386,
+        "afterLedgerClosedAt": "2026-12-01T13:50:40Z",
+        "atLedgerSeq": 65788367,
+        "atLedgerClosedAt": "2026-12-02T16:12:30Z"
+      },
+      "exitQualifiedLedgerSeq": 65789122,
+      "exitQualifiedLedgerClosedAt": "2026-12-02T17:15:26Z",
+      "longestGapSeconds": 94910,
+      "longGap": true
+    }
+  ]
+}

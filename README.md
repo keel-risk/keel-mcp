@@ -77,6 +77,8 @@ data is.
 | `get_methodology` | Methodology version, every threshold, and the calibration note |
 | `audit_blend_pool` | A Blend lending pool's collateral caps and current supply set beside Keel's safe size for each asset (see below) |
 | `get_exposures` | Every Blend v2 reserve's supply and USDC value beside Keel's `C_max`, with the verdict `WITHIN`, `EXCEEDS`, `NO_EXPOSURE`, `UNKNOWN` or `EXPOSURE_UNPRICED`. Returns `GET /exposures` exactly as the API sends it; `asset` or `coverage` only filter the rows |
+| `get_collapse_events` | When an asset entered and left a collapsed (`CRITICAL`) state, as dated brackets with the rule's constants (DEC-030, `13-collapse-timeline.md`). Returns `collapseEvents` and `collapseRule` of `GET /history` exactly as the API sends them, for a ledger window or the newest 2000 readings. Needs a Keel API at contract 1.14.0 or later, and says so rather than reporting no collapse |
+| `get_band_transitions` | Every band change of the last seven days, newest first, as the public feed `GET /feed.atom` carries it (the same events `GET /stream` pushes). Each event is returned exactly as the feed's JSON content; `asset` and `kind` are passed to the API |
 
 **Resources:** `keel://methodology` (JSON) and `keel://report/blend-february-2026`, the open
 backtest report on the February 2026 Blend incident.
@@ -171,17 +173,32 @@ npm run inspect          # MCP Inspector against the built server
 ```
 
 The API types in `src/api/schema.d.ts` are generated from `openapi/keel-openapi.yaml`, a copy of
-the contract in [keel-backend](https://github.com/Keel-Official/keel-backend). Refresh both with
+the contract in [keel-backend](https://github.com/keel-risk/keel-backend). Refresh both with
 `npm run sync:contract` (it expects `../keel-backend`, or pass a path). A test fails when the
 copied contract's version differs from `keel.contractVersion` in `package.json`, so drift is
 visible rather than silent.
+
+## Recording a session
+
+`npm run record:session -- --out DIR` runs the built server over stdio, as an agent does, with
+`KEEL_API_URL` pointed at a recording proxy that forwards to the public API and keeps every body
+it relays. It calls `get_exposures`, `get_collapse_events` and `get_band_transitions`, and checks
+each tool's figures against the bytes of the response that tool read, by SHA-256. `--server
+"npx -y @keel-official/mcp@0.3.0"` runs the published package instead of `dist/`; `--asset`,
+`--from` and `--to` choose the collapse window. It writes the JSON-RPC session, every API body,
+every tool result and a `REPORT.md`, and exits 1 if any figure differs or any call fails. The
+JSON endpoints are indented by the API, so a JSON member is compared in that layout; see the
+header of `scripts/record-session.ts`.
 
 ## Releasing
 
 Releases run in GitHub Actions (`.github/workflows/publish.yml`), which publishes the npm
 package with provenance and then publishes `server.json` to the MCP Registry through GitHub
-OIDC. The registry grants `io.github.Keel-Official/*` to workflows in this repository, so no
-personal login or OAuth approval is involved.
+OIDC. The registry grants `io.github.Keel-Official/*` only to workflows in a repository owned by
+Keel-Official, and this repository is `keel-risk/keel-mcp` since 1 December 2026, so the workflow
+skips the registry steps here with a notice and publishes to npm only. The registry has never held
+this server; publishing it needs either a rename of `mcpName` or a release from a Keel-Official
+repository, and that is not decided yet.
 
 1. Bump `version` in `package.json`, both `version` fields in `server.json`, and
    `SERVER_VERSION` in `src/server.ts`. A test fails if they disagree.
