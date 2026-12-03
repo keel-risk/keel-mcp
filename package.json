@@ -1,7 +1,7 @@
 {
   "name": "@keel-official/mcp",
   "mcpName": "io.github.Keel-Official/keel-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Model Context Protocol server for Keel, the liquidity risk engine for Stellar. Read-only.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "keel"
   ],
   "keel": {
-    "contractVersion": "1.13.0"
+    "contractVersion": "1.15.1"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs",
