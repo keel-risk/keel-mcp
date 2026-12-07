@@ -3,6 +3,8 @@
 //
 //   npm run record:session -- --out sessions/2026-12-04
 //   npm run record:session -- --out DIR --server "npx -y @keel-official/mcp@0.3.0"
+//     (run that one outside this checkout, see the README: inside it npx resolves the
+//     package to the checkout itself and the server does not start)
 //   npm run record:session -- --out DIR --asset CODE:ISSUER --from 65734606 --to 65769386
 //
 // How. The MCP server runs as a child process over stdio, exactly as an agent runs it,

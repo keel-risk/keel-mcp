@@ -190,6 +190,19 @@ every tool result and a `REPORT.md`, and exits 1 if any figure differs or any ca
 JSON endpoints are indented by the API, so a JSON member is compared in that layout; see the
 header of `scripts/record-session.ts`.
 
+To test the published package, run the script from a directory outside this checkout. Inside
+it, `npx` resolves `@keel-official/mcp@<version>` to the checkout itself, whose name and version
+are the same, and the server fails to start with `keel-mcp: command not found`:
+
+```bash
+mkdir -p /tmp/keel-session && cd /tmp/keel-session
+<keel-mcp>/node_modules/.bin/tsx <keel-mcp>/scripts/record-session.ts \
+  --out <dir> --server "npx -y @keel-official/mcp@0.3.0"
+```
+
+The production session of 7 December 2026 was recorded this way
+(keel-backend `docs/evidences/2026-12-07-agent-session-production/`).
+
 ## Releasing
 
 Releases run in GitHub Actions (`.github/workflows/publish.yml`), which publishes the npm
