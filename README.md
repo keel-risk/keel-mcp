@@ -203,6 +203,18 @@ mkdir -p /tmp/keel-session && cd /tmp/keel-session
 The production session of 7 December 2026 was recorded this way
 (keel-backend `docs/evidences/2026-12-07-agent-session-production/`).
 
+`npm run record:agent -- --out DIR` does the same with a language model choosing the calls. It
+runs `claude -p` (Claude Code in print mode, which must be installed and signed in) with this
+server as its only MCP server and no built-in tools, asks it the question in
+`scripts/record-agent-session.ts` (or `--prompt-file`), and taps the server's stdio with
+`scripts/mcp-tap.mjs`, because the figures are in `structuredContent` and the host's transcript
+holds only the prose. Each `get_exposures`, `get_collapse_events` and `get_band_transitions` call
+is compared with the API body it read, by the same rules; ledger numbers in the model's answer
+are looked up in the API bodies and reported. It writes the prompt, the host's transcript, every
+MCP message, every API body and a `REPORT.md` with the answer. `--model` defaults to `opus`,
+`--max-budget-usd` to 2. Keel-backend `docs/evidences/2026-12-07-agent-session-model/` is the
+first such record.
+
 ## Releasing
 
 Releases run in GitHub Actions (`.github/workflows/publish.yml`), which publishes the npm
