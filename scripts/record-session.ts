@@ -35,10 +35,7 @@
 // Exits 1 if any comparison fails or any tool call errors, so a failed run cannot be
 // mistaken for evidence.
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -46,6 +43,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js';
 
 import { DEFAULT_API_URL } from '../src/api/client.js';
+import { type Check, compareCollapse, compareExposures, compareTransitions, stamp, startRecordingProxy } from './recording.js';
 
 const USTRY = 'USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC';
 
@@ -69,72 +67,14 @@ if ((from === undefined) !== (to === undefined)) {
   process.exit(2);
 }
 
-const sha256 = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex');
-const stamp = () => new Date().toISOString();
-
 mkdirSync(join(outDir, 'api'), { recursive: true });
 mkdirSync(join(outDir, 'tools'), { recursive: true });
 
 // ---- the recording proxy -------------------------------------------------------------
 
-interface Exchange {
-  n: number;
-  at: string;
-  path: string;
-  status: number;
-  contentType: string | null;
-  methodologyVersion: string | null;
-  bytes: number;
-  sha256: string;
-  body: string;
-}
-const exchanges: Exchange[] = [];
-
-async function relay(req: IncomingMessage, res: ServerResponse) {
-  // The MCP server only issues GET. Anything else is refused rather than forwarded.
-  if (req.method !== 'GET') {
-    res.writeHead(405).end();
-    return;
-  }
-  const path = req.url ?? '/';
-  const answer = await fetch(`${upstream}${path}`, {
-    headers: { accept: req.headers.accept ?? '*/*', 'user-agent': 'keel-mcp-record-session' },
-  });
-  // fetch has already decoded any content-encoding, so these bytes are the body as a
-  // client sees it; the encoding and length headers are dropped because they no longer hold.
-  const body = await answer.text();
-  const n = exchanges.length + 1;
-  exchanges.push({
-    n,
-    at: stamp(),
-    path,
-    status: answer.status,
-    contentType: answer.headers.get('content-type'),
-    methodologyVersion: answer.headers.get('x-keel-methodology-version'),
-    bytes: Buffer.byteLength(body, 'utf8'),
-    sha256: sha256(body),
-    body,
-  });
-  writeFileSync(join(outDir!, 'api', `${String(n).padStart(2, '0')}.body`), body);
-  const headers: Record<string, string> = {};
-  answer.headers.forEach((value, key) => {
-    if (key !== 'content-encoding' && key !== 'content-length' && key !== 'transfer-encoding') headers[key] = value;
-  });
-  res.writeHead(answer.status, headers).end(body);
-}
-
-// The MCP server is given the proxy with the upstream's base path (/v1), so a request
-// arrives as /v1/exposures; that prefix is cut before relaying to the upstream URL.
-const upstreamPath = new URL(upstream).pathname.replace(/\/+$/, '');
-const proxy = createServer((req, res) => {
-  req.url = (req.url ?? '/').slice(upstreamPath.length) || '/';
-  relay(req, res).catch((error) => {
-    process.stderr.write(`proxy: ${error instanceof Error ? error.message : String(error)}\n`);
-    res.writeHead(502).end();
-  });
-});
-await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
-const proxyUrl = `http://127.0.0.1:${(proxy.address() as AddressInfo).port}${upstreamPath}`;
+const proxy = await startRecordingProxy(upstream, outDir);
+const exchanges = proxy.exchanges;
+const proxyUrl = proxy.url;
 
 // ---- the MCP session -----------------------------------------------------------------
 
@@ -165,13 +105,6 @@ const client = new Client({ name: 'keel-record-session', version: '1.0.0' });
 await client.connect(transport);
 const serverInfo = client.getServerVersion();
 
-interface Check {
-  member: string;
-  match: boolean;
-  toolSha256: string;
-  apiSha256: string;
-  note?: string;
-}
 interface CallRecord {
   n: number;
   tool: string;
@@ -181,33 +114,6 @@ interface CallRecord {
   checks: Check[];
 }
 const calls: CallRecord[] = [];
-
-function check(member: string, toolBytes: string, apiBytes: string, note?: string): Check {
-  return { member, match: toolBytes === apiBytes, toolSha256: sha256(toolBytes), apiSha256: sha256(apiBytes), ...(note ? { note } : {}) };
-}
-
-/** A top level member's value as the API's two-space encoder writes it. */
-const asMember = (value: unknown) => JSON.stringify(value, null, 2).replace(/\n/g, '\n  ');
-
-/** The API's bytes for one top level member of its indented body, located by its key. */
-function memberBytes(body: string, key: string, rendered: string): string {
-  // The rendered value is used only for the length of the slice; the slice itself is cut
-  // from the API's bytes, so a difference anywhere inside it shows as a mismatch.
-  const start = body.indexOf(`\n  "${key}": `);
-  if (start < 0) return '';
-  const from = start + key.length + 7;
-  return body.slice(from, from + rendered.length);
-}
-
-const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const unescapeXml = (text: string) =>
-  text.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-z]+);/g, (whole, name: string) =>
-    name.startsWith('#x')
-      ? String.fromCodePoint(parseInt(name.slice(2), 16))
-      : name.startsWith('#')
-        ? String.fromCodePoint(parseInt(name.slice(1), 10))
-        : (ENTITY[name] ?? whole),
-  );
 
 async function callTool(tool: string, args: Record<string, unknown>) {
   const before = exchanges.length;
@@ -223,38 +129,22 @@ async function callTool(tool: string, args: Record<string, unknown>) {
 // D1: the exposures, unfiltered, so the tool's member is the whole body.
 {
   const { sc, record, used } = await callTool('get_exposures', {});
-  const body = used.at(-1)?.body.replace(/\n$/, '') ?? '';
-  if (!record.isError) record.checks.push(check('exposures (the whole body)', JSON.stringify(sc.exposures, null, 2), body));
+  const body = used.at(-1)?.body ?? '';
+  if (!record.isError) record.checks.push(...compareExposures(sc, body));
 }
 
 // D2: the collapse events, in a window when one is given, and over the newest readings.
 for (const window of from !== undefined ? [{ from: Number(from), to: Number(to) }, {}] : [{}]) {
   const { sc, record, used } = await callTool('get_collapse_events', { assetId: asset, ...window });
   const body = used.at(-1)?.body ?? '';
-  if (!record.isError) {
-    for (const key of ['collapseEvents', 'collapseRule']) {
-      const rendered = asMember(sc[key]);
-      record.checks.push(check(key, rendered, memberBytes(body, key, rendered)));
-    }
-  }
+  if (!record.isError) record.checks.push(...compareCollapse(sc, body));
 }
 
 // D3: the feed, for the asset and for every asset.
 for (const args of [{ asset }, {}]) {
   const { sc, record, used } = await callTool('get_band_transitions', args);
   const body = used.at(-1)?.body ?? '';
-  if (!record.isError) {
-    const contents = [...body.matchAll(/<content type="application\/json">([\s\S]*?)<\/content>/g)].map((m) => unescapeXml(m[1]!));
-    const events = (sc.events ?? []) as unknown[];
-    record.checks.push(
-      check(
-        `events (${events.length} tool, ${contents.length} feed)`,
-        events.map((e) => JSON.stringify(e)).join('\n'),
-        contents.join('\n'),
-        'one line per entry, the feed side XML-unescaped',
-      ),
-    );
-  }
+  if (!record.isError) record.checks.push(...compareTransitions(sc, body));
 }
 
 await client.close();
