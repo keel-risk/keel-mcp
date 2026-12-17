@@ -4,6 +4,10 @@
   "title": "Keel",
   "description": "Read-only liquidity risk for Stellar assets: executable depth, safe collateral size, risk bands.",
   "websiteUrl": "https://keels.app",
+  "icons": [
+    { "src": "https://keels.app/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://keels.app/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
   "repository": {
     "url": "https://github.com/keel-risk/keel-mcp",
     "source": "github"

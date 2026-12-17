@@ -20,6 +20,10 @@ import { registerTransitions } from './tools/transitions.js';
 
 export const SERVER_NAME = 'keel';
 export const SERVER_VERSION = '0.3.0';
+export const SERVER_ICONS = [
+  { src: 'https://keels.app/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+  { src: 'https://keels.app/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] },
+];
 
 const INSTRUCTIONS = `Keel measures the executable liquidity behind Stellar asset prices: how much volume the SDEX order book and AMM pools can absorb at +/-2%, 5% and 10%, and the largest collateral position that liquidity can safely support.
 
@@ -44,7 +48,7 @@ export interface KeelMcpOptions extends KeelApiOptions {
 export function createKeelMcpServer(options: KeelMcpOptions = {}) {
   const api = options.api ?? createKeelApi(options);
   const server = new McpServer(
-    { name: SERVER_NAME, version: SERVER_VERSION },
+    { name: SERVER_NAME, title: 'Keel', version: SERVER_VERSION, websiteUrl: 'https://keels.app', icons: SERVER_ICONS },
     { instructions: INSTRUCTIONS },
   );
 
